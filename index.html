@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ezekiel Babara</title>
+<meta name="description" content="Ezekiel Babara: computer science student at Georgia State building across product management and software engineering. Projects with live demos.">
+<meta property="og:title" content="Ezekiel Babara | Portfolio">
+<meta property="og:description" content="Product and engineering projects with live demos.">
+<script data-goatcounter="https://ezekielb8.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a streaming home screen where the shows are Ezekiel's projects
+   IDEA browse like a streaming service: featured billboard, rows of titles, a detail sheet per title
+   PICTURE generated key art for each project, large on the billboard, as posters in the rows
+   COLOUR warm charcoal #121018, ivory text, coral #ff6b8b accent, each title its own hue
+   TYPE Outfit 700-800 display + Inter text
+   LAYOUT laptop: full-bleed billboard, skill filter, scrolling rows; phone: art on top, text under, rows swipe */
+:root{color-scheme:dark;--bg:#121018;--bg2:#1b1822;--card:#24202d;--ink:#f5f1ea;--sub:#b6afbf;--line:#352f40;--ac:#ff6b8b;--acink:#1a0d12}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;letter-spacing:-.02em;line-height:1.05;margin:0;text-wrap:balance}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.g{padding-left:max(4vw,16px);padding-right:max(4vw,16px)}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:8px 24px;flex-wrap:wrap;padding-block:12px;background:linear-gradient(#121018ee,#12101800);transition:background .2s}
+nav.solid{background:#121018f2}
+.logo{display:flex;align-items:center;gap:8px;font:800 24px Outfit,sans-serif;text-decoration:none;letter-spacing:-.03em}
+.logo svg{width:26px;height:26px}
+nav .links{display:flex;gap:4px 18px;flex-wrap:wrap;margin-right:auto}
+nav .links a{text-decoration:none;color:var(--sub);font-weight:500;padding:8px 0}
+nav .links a:hover{color:var(--ink)}
+.lens{display:flex;border:1px solid var(--line);border-radius:999px;padding:3px;background:#12101899}
+.lens button{min-height:38px;padding:0 14px;border:0;border-radius:999px;background:none;cursor:pointer;font-weight:500;color:var(--sub);white-space:nowrap}
+.lens button[aria-pressed=true]{background:var(--ink);color:#121018;font-weight:600}
+.avatar{width:36px;height:36px;border-radius:8px;background:var(--ac);color:var(--acink);display:grid;place-items:center;font:700 16px Outfit,sans-serif;text-decoration:none}
+.bill{position:relative;min-height:min(78svh,720px);display:grid;align-items:end;padding-block:110px 56px;isolation:isolate}
+.bill .art{position:absolute;inset:0;z-index:-2}
+.bill .art svg{width:100%;height:100%;display:block}
+.bill::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#121018f5 0%,#121018c0 34%,#12101800 68%),linear-gradient(0deg,var(--bg) 0%,#12101800 38%)}
+.bill .txt{max-width:560px}
+.tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ac)}
+.bill h1{font-size:clamp(40px,6vw,76px);margin:10px 0 12px}
+.metaline{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--sub);font-size:15px;margin-bottom:12px}
+.metaline b{color:var(--ink);font-weight:600}
+.bill p{font-size:17px;margin:0 0 22px;max-width:52ch}
+.acts{display:flex;flex-wrap:wrap;gap:10px}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:10px;border:0;font:600 16px Inter,sans-serif;text-decoration:none;cursor:pointer;background:#ffffff26;color:var(--ink)}
+.btn.pri{background:var(--ink);color:#121018}
+.btn svg{width:18px;height:18px}
+.btn:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--ac);outline-offset:3px}
+.dots{display:flex;gap:8px;margin-top:26px}
+.dots button{width:30px;height:44px;border:0;background:none;cursor:pointer;padding:0;display:grid;align-items:center}
+.dots button::before{content:"";height:4px;border-radius:2px;background:#ffffff40}
+.dots button[aria-current=true]::before{background:var(--ac)}
+.genres{display:flex;gap:8px;overflow-x:auto;padding-block:6px 4px;scrollbar-width:none}
+.genres button{flex:none;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-weight:500;white-space:nowrap}
+.genres button[aria-pressed=true]{background:var(--ac);border-color:var(--ac);color:var(--acink);font-weight:600}
+.row{margin-top:34px}
+.rh{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.rh h2{font-size:clamp(20px,2.2vw,26px);margin-right:auto}
+.rh .cnt{color:var(--sub);font-size:14px}
+.arr{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--bg2);cursor:pointer;display:grid;place-items:center;flex:none}
+.arr svg{width:18px;height:18px}
+.track{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-block:6px 14px;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.poster{flex:0 0 clamp(230px,24vw,320px);scroll-snap-align:start;border:0;padding:0;background:none;text-align:left;cursor:pointer;border-radius:12px}
+.poster .pic{aspect-ratio:16/9;border-radius:12px;overflow:hidden;position:relative;transition:transform .2s}
+.poster .pic svg{width:100%;height:100%;display:block}
+.poster:hover .pic,.poster:focus-visible .pic{transform:scale(1.03)}
+.poster .cap{padding:10px 2px 0;display:grid;gap:2px}
+.poster .cap b{font:600 16px Inter,sans-serif}
+.poster .cap span{color:var(--sub);font-size:14px}
+.prog{height:4px;background:#ffffff26;border-radius:2px;margin-top:8px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--ac)}
+.empty{color:var(--sub);padding:30px 0}
+.top10{flex:0 0 clamp(200px,20vw,260px);scroll-snap-align:start}
+.rank{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
+.rank .num{font:800 clamp(90px,9vw,130px)/.8 Outfit,sans-serif;color:var(--bg);-webkit-text-stroke:2px var(--sub);margin-right:-14px}
+.rank .sk{position:relative;z-index:1;aspect-ratio:3/4;border-radius:12px;padding:14px;display:grid;align-content:end;gap:4px}
+.rank .sk b{font:700 20px Outfit,sans-serif}
+.rank .sk span{font-size:13px}
+.profile{margin-top:56px;background:var(--bg2);padding-block:clamp(32px,4vw,60px)}
+.pgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:28px 56px;max-width:1240px}
+.profile h2{font-size:clamp(30px,3.6vw,44px);margin-bottom:12px}
+.profile p{font-size:17px;margin:0 0 12px;max-width:64ch}
+dl{margin:0;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:10px 18px;align-content:start}
+dt{color:var(--sub)}
+dd{margin:0;font-weight:500}
+.resume{display:flex;flex-wrap:wrap;gap:16px 32px;align-items:center;justify-content:space-between;margin-top:28px;padding:20px 22px;border-radius:14px;background:var(--card);max-width:1240px}
+.resume h3{font-size:22px}
+.resume p{margin:4px 0 0;color:var(--sub);font-size:15px}
+.contact{padding-block:clamp(36px,5vw,72px)}
+.contact h2{font-size:clamp(28px,3.4vw,40px);margin-bottom:8px}
+.contact>p{color:var(--sub);margin:0 0 22px}
+.cgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;max-width:1240px}
+.ct{border:1px solid var(--line);border-radius:14px;padding:18px;display:grid;gap:6px;align-content:start}
+.ct span{color:var(--sub);font-size:14px}
+.ct a,.ct strong{font:600 18px Inter,sans-serif;overflow-wrap:anywhere}
+.ct button{justify-self:start;min-height:40px;padding:0 14px;border-radius:8px;border:1px solid var(--line);background:var(--bg2);cursor:pointer;font-size:14px}
+.note{font-size:13px;color:var(--sub);margin:14px 0 0}
+footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-block:20px}
+.sheet{position:fixed;inset:0;z-index:40;background:#000000b3;display:none;overflow-y:auto;padding:4vh 16px}
+.sheet.open{display:block}
+.box{max-width:860px;margin:0 auto;background:var(--bg2);border-radius:16px;overflow:hidden;position:relative}
+.box .hero{position:relative;aspect-ratio:16/8}
+.box .hero svg{width:100%;height:100%;display:block}
+.box .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,var(--bg2) 2%,#1b182200 55%)}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:0;background:#121018cc;cursor:pointer;display:grid;place-items:center}
+.x svg{width:18px;height:18px}
+.inner{padding:0 clamp(18px,3vw,36px) 32px;margin-top:-56px;position:relative;z-index:1}
+.inner h2{font-size:clamp(30px,4vw,44px);margin-bottom:10px}
+.cols{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:18px 32px;margin-top:16px}
+.cols p{margin:0 0 12px}
+.side{font-size:15px;display:grid;gap:10px;align-content:start}
+.side span{color:var(--sub)}
+.eps{margin-top:22px;border-top:1px solid var(--line)}
+.eps h3{font-size:20px;margin:18px 0 6px}
+.ep{display:grid;grid-template-columns:2.2em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--line)}
+.ep .n{font:700 22px Outfit,sans-serif;color:var(--sub)}
+.ep b{display:block}
+.ep span{color:var(--sub);font-size:15px}
+@media(prefers-reduced-motion:no-preference){.bill .art{animation:fade .6s ease}@keyframes fade{from{opacity:0}to{opacity:1}}}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.pgrid,.cols{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.avatar{display:none}nav .links{order:3;width:100%;gap:2px 14px}nav .links a{padding:4px 0}.bill{min-height:0;padding-top:0;display:block}.bill .art{position:relative;inset:auto;height:66vw;margin:0 calc(-1*max(4vw,16px))}.bill::before{background:linear-gradient(0deg,var(--bg) 0%,#12101800 55%);height:66vw;inset:0 0 auto}.bill .txt{margin-top:-24px}.bill p{font-size:16px}.rank .num{font-size:80px}}
+.xp{max-width:1240px;display:grid;gap:0;border-top:1px solid var(--line)}
+.job{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:6px 32px;padding:20px 0;border-bottom:1px solid var(--line)}
+.job .when{color:var(--sub);font-size:15px;white-space:nowrap}
+.job h3{font-size:21px}
+.job .org{color:var(--sub);margin:4px 0 8px}
+.job ul{margin:0;padding-left:1.1em;display:grid;gap:4px;max-width:72ch}
+.sect{margin-top:48px}
+.sect>h2{font-size:clamp(26px,3vw,36px);margin-bottom:6px}
+.sect>p{color:var(--sub);margin:0 0 16px}
+@media(max-width:600px){.job{grid-template-columns:minmax(0,1fr)}}
+.demo{margin-top:22px;border:1px solid var(--line);border-radius:14px;padding:16px;background:var(--bg)}
+.demo>h3{font-size:20px;margin-bottom:12px;display:flex;gap:10px;align-items:center}
+.demo>h3 small{font:500 13px Inter,sans-serif;color:var(--acink);background:var(--ac);border-radius:999px;padding:2px 10px}
+.dc{display:grid;gap:12px}
+.drow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between}
+.dk{color:var(--sub);font-size:14px}
+.pill{background:var(--card);border-radius:999px;padding:6px 14px;font-size:14px}
+.dbtn{min-height:44px;padding:0 18px;border-radius:10px;border:1px solid var(--line);background:var(--card);cursor:pointer;font-weight:600;justify-self:start}
+.dbtn.pri{background:var(--ac);border-color:var(--ac);color:var(--acink)}
+.dbtn:disabled{opacity:.6;cursor:default}
+.dlink{background:none;border:0;color:var(--sub);text-decoration:underline;cursor:pointer;justify-self:start;min-height:36px;padding:0}
+.takes{display:grid;gap:10px}
+.take{display:grid;grid-template-columns:36px minmax(0,1fr);gap:10px;align-items:start;background:var(--card);border-radius:12px;padding:10px 12px}
+.take p{margin:2px 0 0;font-size:15px}
+.take p.lock{color:var(--sub);filter:blur(.3px)}
+.av{width:36px;height:36px;border-radius:50%;background:#ffc457;color:#121018;display:grid;place-items:center;font-weight:700}
+.chipr{display:flex;flex-wrap:wrap;gap:8px}
+.chipb{min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.chipb[aria-pressed=true]{background:var(--ink);color:#121018;font-weight:600}
+.plan{margin:0;padding-left:1.3em;display:grid;gap:6px;font-size:16px}
+.tv{background:#0d0a18;border:6px solid #2a2338;border-radius:12px;padding:14px;min-height:200px}
+.tv:focus-visible{outline:3px solid var(--ac)}
+.tiles{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:10px}
+.tile{aspect-ratio:16/10;border-radius:6px;display:flex;align-items:flex-end;padding:6px;color:#121018;font-size:12px;font-weight:600;opacity:.55;transition:transform .15s}
+.tile.on{opacity:1;transform:scale(1.07);box-shadow:0 0 0 3px #fff}
+.play{display:grid;gap:8px;place-content:center;min-height:170px;text-align:center}
+.bar{height:5px;background:#ffffff26;border-radius:3px;width:min(260px,60vw)}.bar i{display:block;height:100%;width:35%;background:var(--ac);border-radius:3px}
+.remote{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.frm{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.frm label{display:grid;gap:4px;font-size:14px;color:var(--sub);flex:1 1 120px}
+.frm input,.frm select{min-height:44px;font:16px Inter,sans-serif;padding:0 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);width:100%}
+.errs{background:#3a1020;border:1px solid #ff6b8b66;border-radius:10px;padding:10px 12px;font-size:15px}
+.errs ul{margin:4px 0 0;padding-left:1.2em}
+.ok{background:#0d2a1a;border:1px solid #96e8aa66;border-radius:10px;padding:10px 12px}
+.sum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.sum>div{background:var(--card);border-radius:10px;padding:10px;display:grid}
+.sum b{font-size:18px;white-space:nowrap}
+.bars{display:grid;gap:6px}
+.br{display:grid;grid-template-columns:7em minmax(0,1fr) auto;gap:10px;align-items:center;font-size:14px}
+.br>div{height:10px;background:var(--card);border-radius:5px;overflow:hidden}.br i{display:block;height:100%;background:#ff6b8b}
+.txl{display:grid;border-top:1px solid var(--line)}
+.txl>div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:12px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line);font-size:15px}
+.txl.mono{font-family:ui-monospace,Menlo,monospace;font-size:13px}
+.income{color:#96e8aa;white-space:nowrap}.expense{color:#ff8ba3;white-space:nowrap}
+.door{padding:10px 16px;border-radius:10px;background:var(--card);font-weight:600}.door.g{background:#0d2a1a;color:#96e8aa}.door.d{background:#3a1020;color:#ff8ba3}
+.hl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-bottom:26px}
+.hl>div{background:var(--bg2);border:1px solid var(--line);border-radius:14px;padding:14px 16px}
+.hl b{display:block;font:700 22px Outfit,sans-serif}
+.hl span{color:var(--sub);font-size:14px}
+.poster .cap em{font-style:normal;color:var(--ac);font-size:13px;font-weight:600}
+@media(max-width:860px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){.tile{font-size:10px}.sum b{font-size:15px}}
+</style>
+</head>
+<body>
+<nav class="g" id="nav">
+  <a class="logo" href="#top"><svg viewBox="0 0 26 26" aria-hidden="true"><rect width="26" height="26" rx="7" fill="#ff6b8b"/><path d="M10 7.5v11l9-5.5z" fill="#1a0d12"/></svg>ezekiel</a>
+  <div class="links"><a href="#browse">Projects</a><a href="#skills">Skills</a><a href="#experience">Experience</a><a href="#about">About</a><a href="#contact">Contact</a></div>
+  <div class="lens" id="lens" role="group" aria-label="Show my work for"><button type="button" data-l="pm">Product</button><button type="button" data-l="eng">Engineering</button></div>
+  <a class="avatar" href="#about" aria-label="About Ezekiel">E</a>
+</nav>
+
+<header class="bill g" id="top">
+  <div class="art" id="billArt"></div>
+  <div class="txt">
+    <div class="tag">Featured project</div>
+    <h1 id="billTitle"></h1>
+    <div class="metaline" id="billMeta"></div>
+    <p id="billText"></p>
+    <div class="acts">
+      <button class="btn pri" type="button" id="billOpen"><svg viewBox="0 0 18 18"><path d="M4 2.5v13l11-6.5z" fill="currentColor"/></svg>Try the demo</button>
+      <a class="btn" href="#about"><svg viewBox="0 0 18 18"><circle cx="9" cy="9" r="7.5" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M9 8v5M9 5.2v.1" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>About Ezekiel</a>
+    </div>
+    <div class="dots" id="dots" role="group" aria-label="Featured projects"></div>
+  </div>
+</header>
+
+<main id="browse">
+  <div class="g">
+    <div class="hl"><div><b>6 projects</b><span>Mobile, web, TV and hardware, each with a live demo</span></div><div><b>12-hour build</b><span>LinkedUp, idea to working AI demo with a team of 4</span></div><div><b>Wolters Kluwer</b><span>Supporting enterprise software used by CPA firms</span></div><div><b>Product + code</b><span>User research and requirements, then the code to ship it</span></div></div>
+    <div class="genres" id="genres" role="group" aria-label="Filter by skill"></div>
+    <section class="row"><div class="rh"><h2 id="mainTitle">All projects</h2><span class="cnt" id="mainCnt"></span><button class="arr" data-t="t1" data-d="-1" aria-label="Scroll left"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="arr" data-t="t1" data-d="1" aria-label="Scroll right"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="track" id="t1" tabindex="0"></div></section>
+    <section class="row" id="skills"><div class="rh"><h2 id="skTitle">Top skills</h2><button class="arr" data-t="t3" data-d="-1" aria-label="Scroll left"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="arr" data-t="t3" data-d="1" aria-label="Scroll right"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="track" id="t3" tabindex="0"></div></section>
+    <section class="sect" id="experience"><h2>Experience</h2><p id="xpNote"></p><div class="xp" id="xp"></div></section>
+  </div>
+
+  <section class="profile g" id="about">
+    <div class="pgrid">
+      <div>
+        <div class="tag">About the creator</div>
+        <h2>Ezekiel Babara</h2>
+        <div class="metaline"><b>Georgia State University</b><span>Computer science</span><span>Class of 2027</span></div>
+        <p>I'm a computer science student at Georgia State in Atlanta, learning product management and software engineering side by side. I like taking an idea from a sketch to something people can actually use, whether that's a mobile app, an API or a channel on a TV.</p>
+        <p>Outside class I support enterprise software at Wolters Kluwer, where I turn customer problems into product feedback, and I co-run an AV production company. Use the Product and Engineering switch at the top to see my work through either lens.</p>
+      </div>
+      <dl>
+        <dt>Degree</dt><dd>B.S. Computer Science</dd>
+        <dt>School</dt><dd>Georgia State University</dd>
+        <dt>Graduating</dt><dd>May 2027</dd>
+        <dt>Coursework</dt><dd>Wrote user requirements and ran user interviews and usability testing in agile sprint teams</dd>
+        <dt>Based in</dt><dd>Atlanta, GA</dd>
+        <dt>Looking for</dt><dd>Product management or software engineering roles</dd>
+      </dl>
+    </div>
+  </section>
+
+  <section class="contact g" id="contact">
+    <h2>Start a conversation</h2>
+    <p>Recruiters, product managers and engineers welcome.</p>
+    <div class="cgrid">
+      <div class="ct"><span>Email</span><strong id="em">ezekielbabara8@gmail.com</strong><button type="button" id="cp">Copy email</button></div>
+      <div class="ct"><span>LinkedIn</span><a href="https://www.linkedin.com/in/ezekiel-babara-624560281/">Ezekiel Babara</a></div>
+      <div class="ct"><span>GitHub</span><a href="https://github.com/EzekielB8">github.com/EzekielB8</a></div>
+    </div>
+  </section>
+</main>
+<footer class="g">© 2026 Ezekiel Babara. Every title here was written, directed and debugged by Ezekiel.</footer>
+
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
+  <div class="box">
+    <button class="x" type="button" id="close" aria-label="Close"><svg viewBox="0 0 18 18"><path d="m4 4 10 10M14 4 4 14" stroke="currentColor" stroke-width="2"/></svg></button>
+    <div class="hero" id="sArt"></div>
+    <div class="inner" id="sBody"></div>
+  </div>
+</div>
+
+<script>
+{
+const P=[
+ {id:'disciple',name:'Disciple',status:'In development',kind:'Social mobile app',hue:[255,196,87],dark:'#33240a',
+  stack:['React Native','Expo','Supabase','PostgreSQL','JavaScript'],
+  line:'Read the Bible with friends, one passage a day.',
+  what:'A consumer social reading app. Friends join a "bubble," read the same passage each day, unlock each other\'s takes once they\'ve read it, and keep a shared streak going. I\'m solo-designing it and own its flows and product decisions.',
+  engline:'A React Native app built with Expo on a Supabase backend that stores user data and reading activity, with Supabase Auth and Postgres row-level security.',
+  users:'Friend groups who want to read together',role:'Solo: product and engineering',code:null,
+  how:[['Bubbles','Friends join a group and read the same passage each day.'],['Unlock after reading','You see your friends\' takes only after you\'ve read the passage yourself.'],['Shared streak','The whole bubble keeps one streak going together.']],
+  next:'Treating it as a real product: user research, a PRD, success metrics, then shipped code.',
+  eps:[['Mobile app','React Native with Expo, one codebase for iOS and Android.'],['Supabase backend','Postgres stores user data and reading activity, with Supabase Auth for accounts.'],['Row-level security','Who can read what is enforced in the database itself.']]},
+ {id:'linkedup',name:'LinkedUp',status:'Hackathon build',kind:'AI hangout planner',hue:[255,107,139],dark:'#3a1020',
+  stack:['React','FastAPI','Python','Gemini API','Supabase','Figma'],
+  line:'An AI that plans the hangout so your group chat doesn\'t have to.',
+  what:'A consumer AI hangout planner for friend groups. Our team of four took it from idea to working demo in a 12-hour hackathon, and I shaped the core user flow and presented it to the judges.',
+  engline:'A React front end and FastAPI backend connected to a Supabase (Postgres) database, with the Gemini API integrated as the core feature for hangout recommendations.',
+  users:'Friend groups making plans',role:'Team of 4, 12-hour hackathon',code:null,
+  how:[['Idea to demo in 12 hours','Took a consumer product from idea to working demo with a team of four.'],['Figma prototypes','Shaped the core user flow across the product\'s screens and steps.'],['Demo day','Presented the working demo to the hackathon judges.']],
+  eps:[['Gemini API','Integrated as the core feature: hangout recommendations.'],['FastAPI and Supabase','A backend service connected to a Postgres database.'],['React front end','The interface for the working prototype.']]},
+ {id:'zemio',name:'Zemio',status:'Built',kind:'Roku streaming channel',hue:[190,160,255],dark:'#1f1638',
+  stack:['BrightScript','Roku SceneGraph'],
+  line:'A self-hosted streaming catalog, on your TV.',
+  what:'A sideloaded Roku channel that brings a self-hosted streaming catalog to the TV, navigated entirely with the remote. Yes, I build actual streaming apps too.',
+  engline:'Written in BrightScript on Roku SceneGraph, with remote-driven navigation through a self-hosted catalog, sideloaded straight onto the device.',
+  users:'Viewers watching a personal library on TV',code:null,
+  how:[['Your catalog as a channel','A self-hosted library shows up on the TV like any other channel.'],['Remote first','Every screen is designed to be driven by the remote.']],
+  eps:[['SceneGraph UI','Screens built with Roku\'s SceneGraph framework.'],['BrightScript','Channel logic written in Roku\'s own language.'],['Sideloaded','Deployed straight to the device as a developer channel.']]},
+ {id:'finance',name:'Finance Tracker',status:'Released',kind:'REST API and dashboard',hue:[150,232,170],dark:'#0d2a1a',
+  stack:['Python','Flask','SQL','SQLAlchemy','SQLite','Chart.js'],
+  line:'Log income and expenses, then see each month at a glance.',
+  what:'A personal finance tracker with categorization and analytics that surface spending insights, plus a web dashboard that charts where the money goes.',
+  engline:'A Python REST API on a normalized relational schema, with SQL queries for monthly summaries, full input validation, a Chart.js dashboard and 20+ request tests across the API and database layers.',
+  users:'Anyone keeping a personal budget',role:'Solo project',code:'https://github.com/EzekielB8/finance-tracker-api',
+  how:[['Log a transaction','Add income or an expense with an amount and a category.'],['Monthly summary','See total income, total expenses and net for any month.'],['Dashboard','Charts of income and spending, built on the same API.']],
+  next:'On the roadmap: user accounts, budget alerts, CSV and PDF export, recurring transactions and date-range filters.',
+  eps:[['REST endpoints','Create, list, fetch and delete transactions, with 201, 400 and 404 responses where they belong.'],['Validation','Clear errors for missing fields, bad amounts and unknown types.'],['SQL summaries','Monthly totals and analytics computed in SQL on a normalized schema.'],['Testing','20+ request tests covering valid input, invalid input and edge cases.']]},
+ {id:'inventory',name:'Inventory System',status:'Built',kind:'Java application',hue:[94,200,255],dark:'#0b2236',
+  stack:['Java','JDBC','SQL'],
+  line:'Products and orders, kept straight.',
+  what:'An inventory management app for creating, updating and tracking products and orders.',
+  engline:'An object-oriented Java application with product and order CRUD, a relational database integrated through JDBC, and input validation and error handling in the backend.',
+  code:null,
+  how:[['Products','Add, edit and remove products.'],['Orders','Create and manage orders.']],
+  eps:[['Object-oriented design','Products and orders modeled as Java classes.'],['JDBC','A relational database integrated through JDBC.'],['Validation','Input checks and error handling in the backend.']]},
+ {id:'rfid',name:'RFID Access',status:'Built',kind:'Hardware and software',hue:[255,150,90],dark:'#331808',
+  stack:['C/C++','Python','SQLite'],
+  line:'A card reader that logs every door attempt.',
+  what:'An RFID access control system that records every access attempt with a timestamp.',
+  engline:'Reader code in C/C++ and a Python serial listener that logs every access attempt, with its timestamp, to a SQLite database.',
+  code:null,
+  how:[['Tap a card','Each access attempt is captured as it happens.'],['Full history','Every attempt is stored with a timestamp.']],
+  eps:[['Reader code','Written in C/C++.'],['Serial listener','Python reads each event from the reader.'],['SQLite log','Every attempt saved with its timestamp.']]}
+];
+const PMORDER=['disciple','linkedup','zemio','finance','inventory','rfid'],ENGORDER=['disciple','finance','linkedup','zemio','inventory','rfid'];
+const XP=[
+ {role:'Professional Technical Support Intern, Tax Technical Team',org:'Wolters Kluwer, Tax & Accounting · Kennesaw, GA (hybrid)',when:'Oct 2026 – Present',
+  pm:['Turn recurring customer issues into knowledge-base articles and product feedback for product teams','Test new releases against real customer workflows','Support enterprise tax software (CCH ProSystem fx, Axcess Tax) for CPA firms across desktop and cloud'],
+  eng:['Support production enterprise tax software (CCH ProSystem fx, Axcess Tax) across desktop and cloud','Escalate defects with reproduction steps for engineering and product teams','Test new releases and fixes against real customer workflows']},
+ {role:'Co-Owner and AV Production Technician',org:'JWAV Media · Atlanta, GA',when:'2025 – Present',
+  pm:['Co-run an AV production company end to end, from client scoping and event planning to delivery','Design and operate audio, video, lighting and livestream setups for live events and musical performances'],
+  eng:['Configure networked AV systems and troubleshoot signal routing and wireless issues in real time under live deadlines','Design and operate audio, video, lighting and livestream setups']},
+ {role:'IT Support Specialist',org:'Georgia State University, College of Business · Atlanta, GA',when:'Aug 2025 – Mar 2026',
+  pm:['Resolved hardware, software and network issues for students and faculty, explaining fixes to non-technical users'],
+  eng:['Resolved hardware, software and network issues for graduate students and faculty, triaging requests by urgency and impact']}
+];
+const SK=[['Python','#ffc457','APIs, FastAPI, scripting'],['Java','#5ec8ff','OOP and JDBC'],['SQL and Postgres','#96e8aa','Schema design, Supabase'],['JavaScript / TypeScript','#ff6b8b','React and React Native'],['REST APIs','#bea0ff','Design, validation, testing'],['C/C++','#ff965a','Hardware projects']];
+const SKPM=[['User research','#ff6b8b','Interviews and usability testing'],['User requirements','#ffc457','Written for agile sprint teams'],['Figma prototyping','#96e8aa','Shaping user flows'],['Product feedback','#5ec8ff','From customer issues to product teams'],['Release testing','#bea0ff','Against real customer workflows'],['Agile','#ff965a','Sprints in team projects']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rgb=(h,a)=>`rgba(${h[0]},${h[1]},${h[2]},${a})`;
+const rnd=seed=>{let s=seed;return()=>(s=s*16807%2147483647)/2147483647};
+const motif=(p,r)=>{
+ const c=rgb(p.hue,1),c2=rgb(p.hue,.35);let o='';
+ if(p.id==='disciple'){
+  [[200,62],[236,48],[262,78]].forEach(([x,y],i)=>{o+=`<circle cx="${x}" cy="${y}" r="${26-i*3}" fill="${rgb(p.hue,.16+i*.08)}" stroke="${c}" stroke-width="1.5"/>`});
+  o+=`<path d="M160 120 Q195 104 230 118 L230 158 Q195 146 160 160Z" fill="#fff8e6"/><path d="M300 120 Q265 104 230 118 L230 158 Q265 146 300 160Z" fill="#fff1cc"/><path d="M230 118 V158" stroke="${p.dark}" stroke-width="2"/>`;
+  for(let k=0;k<4;k++){o+=`<line x1="170" y1="${126+k*7}" x2="220" y2="${123+k*7}" stroke="${c2}" stroke-width="2"/><line x1="240" y1="${123+k*7}" x2="290" y2="${126+k*7}" stroke="${c2}" stroke-width="2"/>`}
+  o+=`<path d="M286 40 c10 12 14 22 4 34 c-12 6 -24 -4 -18 -18 c2 6 6 8 8 6 c-2 -8 0 -16 6 -22z" fill="#ff6b8b"/>`;
+ }else if(p.id==='finance'){
+  [40,64,52,86,70,104].forEach((v,i)=>{o+=`<rect x="${150+i*25}" y="${140-v}" width="17" height="${v}" rx="3" fill="${i%2?c:c2}"/>`});
+  o+=`<path d="M158 92 L183 80 L208 88 L233 60 L258 70 L283 40" stroke="#fff" stroke-width="3" fill="none" stroke-linejoin="round"/><circle cx="283" cy="40" r="5" fill="#fff"/><line x1="142" y1="141" x2="306" y2="141" stroke="${c}" stroke-width="2"/>`;
+ }else if(p.id==='linkedup'){
+  [[175,70],[240,50],[275,105],[205,125]].forEach(([x,y],i)=>{o+=`<path d="M${x} ${y+22} c-14 -16 -16 -22 -16 -30 a16 16 0 0 1 32 0 c0 8 -2 14 -16 30z" fill="${i===1?'#fff':c}"/><circle cx="${x}" cy="${y-8}" r="6" fill="${p.dark}"/>`});
+  o+=`<path d="M175 92 Q205 60 240 72 Q270 90 275 127 Q240 150 205 147" stroke="#fff" stroke-width="2.5" fill="none" stroke-dasharray="5 6"/>`;
+ }else if(p.id==='zemio'){
+  o+=`<rect x="150" y="26" width="150" height="92" rx="8" fill="#0d0a18" stroke="${c}" stroke-width="3"/><path d="M205 134 h40 M225 118 v16" stroke="${c}" stroke-width="4"/>`;
+  for(let k=0;k<3;k++)o+=`<rect x="${160+k*45}" y="${50}" width="38" height="52" rx="4" fill="${k===1?c:c2}"/>`;
+  o+=`<rect x="272" y="96" width="22" height="58" rx="10" fill="#2a2338" stroke="#fff" stroke-width="1.5"/><circle cx="283" cy="112" r="5" fill="${c}"/>`;
+ }else if(p.id==='inventory'){
+  [[160,100],[200,100],[240,100],[180,62],[220,62],[200,24]].forEach(([x,y],i)=>{o+=`<rect x="${x}" y="${y}" width="38" height="36" rx="3" fill="${i%2?c:c2}" stroke="${p.dark}" stroke-width="2"/><path d="M${x+12} ${y} v10 h14 v-10" fill="${p.dark}" opacity=".35"/>`});
+ }else{
+  o+=`<rect x="160" y="60" width="72" height="46" rx="8" fill="#fff" transform="rotate(-12 196 83)"/><rect x="170" y="70" width="18" height="14" rx="2" fill="${c}" transform="rotate(-12 196 83)"/>`;
+  for(let k=0;k<3;k++)o+=`<path d="M${248+k*14} ${60-k*6} q14 23 0 46" stroke="${c}" stroke-width="4" fill="none" opacity="${1-k*.25}"/>`;
+ }
+ return o;
+};
+let uid=0;
+const art=(p,title,i)=>{
+ const r=rnd(i*977+13),gid='a'+(uid++);
+ let o=`<svg viewBox="0 0 320 180" preserveAspectRatio="xMaxYMid slice" aria-hidden="true"><defs><linearGradient id="${gid}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${p.dark}"/><stop offset="1" stop-color="${rgb(p.hue,.55)}"/></linearGradient><linearGradient id="${gid}s" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".75"/><stop offset=".6" stop-color="#000" stop-opacity="0"/></linearGradient></defs><rect width="320" height="180" fill="${p.dark}"/><rect width="320" height="180" fill="url(#${gid})"/>`;
+ o+=`<circle cx="${250+r()*30}" cy="${30+r()*30}" r="${70+r()*30}" fill="${rgb(p.hue,.18)}"/>`;
+ o+=motif(p,r);
+ if(title)o+=`<rect width="320" height="180" fill="url(#${gid}s)"/><text x="16" y="160" font-family="Outfit,sans-serif" font-weight="800" font-size="${title.length>16?20:26}" letter-spacing="-.5" fill="#fff">${esc(title)}</text>`;
+ return o+'</svg>';
+};
+const FEAT=['disciple','linkedup','zemio','finance'];
+let feat=0,genre='All',lens='pm';try{lens=localStorage.getItem('ze-lens')||'pm'}catch(_){}
+const $=id=>document.getElementById(id);
+const byId=id=>P.findIndex(p=>p.id===id);
+const setBill=()=>{
+ const i=byId(FEAT[feat]),p=P[i],a=$('billArt');
+ a.innerHTML=art(p,false,i);
+ a.style.animation='none';void a.offsetWidth;a.style.animation='';
+ $('billTitle').textContent=p.name;
+ $('billMeta').innerHTML=`<b>${esc(p.status)}</b><span>${esc(p.kind)}</span><span>${esc(lens==='pm'&&p.users?'For: '+p.users:p.stack.slice(0,3).join(' · '))}</span>`;
+ $('billText').textContent=lens==='pm'?p.what:p.engline;
+ $('dots').innerHTML=FEAT.map((id,k)=>`<button type="button" data-i="${k}" aria-label="Feature ${esc(P[byId(id)].name)}" aria-current="${k===feat}"></button>`).join('');
+};
+const genres=['All',...new Set(P.flatMap(p=>p.stack))];
+const renderGenres=()=>{$('genres').innerHTML=genres.map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="${g===genre}">${esc(g)}</button>`).join('')};
+const poster=(p,i)=>`<button class="poster" type="button" data-i="${i}"><div class="pic">${art(p,p.name,i)}</div><div class="cap"><b>${esc(p.name)}</b><span>${esc(p.status)} · ${esc(p.kind)}</span><em>Interactive demo</em></div></button>`;
+const renderMain=()=>{
+ const order=lens==='pm'?PMORDER:ENGORDER;
+ const list=order.map(id=>[P[byId(id)],byId(id)]).filter(([p])=>genre==='All'||p.stack.includes(genre));
+ $('mainTitle').textContent=genre==='All'?(lens==='pm'?'Projects, product picks first':'Projects, engineering picks first'):`Built with ${genre}`;
+ $('mainCnt').textContent=`${list.length} title${list.length===1?'':'s'}`;
+ $('t1').innerHTML=list.map(([p,i])=>poster(p,i)).join('');
+ $('t1').scrollLeft=0;
+};
+const renderSkills=()=>{$('skTitle').textContent=lens==='pm'?'Top product skills':'Top engineering skills';$('t3').innerHTML=(lens==='pm'?SKPM:SK).map(([n,c,d],i)=>`<div class="top10"><div class="rank"><span class="num" aria-hidden="true">${i+1}</span><div class="sk" style="background:linear-gradient(160deg,${c},${c}99);color:#121018"><b>${esc(n)}</b><span>${esc(d)}</span></div></div></div>`).join('')};
+const renderXP=()=>{$('xpNote').textContent=lens==='pm'?'Highlights for product roles. Switch to Engineering for the technical side.':'Highlights for engineering roles. Switch to Product for the customer side.';$('xp').innerHTML=XP.map(x=>`<div class="job"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="org">${esc(x.org)}</div><ul>${x[lens].map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></div>`).join('')};
+const DEMO={};
+const now=()=>{const d=new Date();return d.toTimeString().slice(0,8)};
+DEMO.disciple=el=>{
+ const F=[['Maya','Verse 5 hit different today. Asking for wisdom is allowed, not a weakness.'],['Jordan','Reading this before class was the move. Patience is the theme of my week.'],['Ken','Love how the whole chapter builds toward verse 5.']];
+ let read=false,streak=6;
+ const r=()=>{el.innerHTML=`<div class="dc"><div class="drow"><div><div class="dk">Today's passage · your bubble of 4</div><b style="font-size:18px">James 1:2–5</b></div><div class="pill">Bubble streak: <b>${streak} days</b></div></div>
+ <button class="dbtn pri" type="button" data-a="read" ${read?'disabled':''}>${read?'Read today':'I\'ve read it'}</button>
+ <div class="takes">${F.map(([n,t])=>`<div class="take"><span class="av">${n[0]}</span><div><b>${n}</b><p class="${read?'':'lock'}">${read?esc(t):'Read today\'s passage to unlock this take'}</p></div></div>`).join('')}</div>
+ ${read?'<button class="dlink" type="button" data-a="reset">Reset demo</button>':''}</div>`};
+ el.addEventListener('click',e=>{const a=e.target.closest('[data-a]')?.dataset.a;if(a==='read'&&!read){read=true;streak++;r()}if(a==='reset'){read=false;streak=6;r()}});r();
+};
+DEMO.linkedup=el=>{
+ const V=['Chill','Active','Foodie'],B=['$','$$'];let v='Chill',b='$',plan=null;
+ const IDEAS={Chill:{'$':['Picnic and card games at the park','Movie night at someone\'s place, everyone brings a snack','Sunset walk along the BeltLine'],'$$':['Board game café, then dessert','Matinee and a late lunch','Pottery painting studio']},Active:{'$':['Pickup basketball, then smoothies','Group hike at a nearby trail','Bike the BeltLine end to end'],'$$':['Indoor climbing gym','Bowling and arcade','Kayak rental for the afternoon']},Foodie:{'$':['Taco crawl: three spots, one order each','Potluck where everyone cooks one dish','Food truck park night'],'$$':['Dim sum brunch for the group','Cooking class together','Ramen spot, then bubble tea']}};
+ const chips=(arr,cur,k)=>arr.map(x=>`<button type="button" class="chipb" data-${k}="${x}" aria-pressed="${x===cur}">${x}</button>`).join('');
+ const r=()=>{el.innerHTML=`<div class="dc"><div class="dk">Vibe</div><div class="chipr">${chips(V,v,'v')}</div><div class="dk">Budget</div><div class="chipr">${chips(B,b,'b')}</div>
+ <button class="dbtn pri" type="button" data-a="go">Plan our hangout</button>
+ ${plan?`<ol class="plan">${plan.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="dk">Pick a vibe and budget, then plan.</p>'}</div>`};
+ el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.v){v=t.dataset.v;plan=null}if(t.dataset.b){b=t.dataset.b;plan=null}if(t.dataset.a==='go')plan=IDEAS[v][b];r()});r();
+};
+DEMO.zemio=el=>{
+ const T=['Home movies','Road trip 2025','Concert live','Family reunion','Graduation','Beach day','Game night','Studio session'],C=['#ff6b8b','#5ec8ff','#ffc457','#96e8aa','#bea0ff','#ff965a','#5ec8ff','#ff6b8b'];
+ let f=0,playing=null;
+ const r=()=>{el.innerHTML=`<div class="tv" tabindex="0" aria-label="Zemio TV preview. Use the arrow keys and Enter.">${playing!==null?`<div class="play"><div class="dk">Now playing</div><b style="font-size:22px">${esc(T[playing])}</b><div class="bar"><i></i></div></div>`:`<div class="dk" style="color:#cfc7da">Zemio · My library</div><div class="tiles">${T.map((t,i)=>`<div class="tile${i===f?' on':''}" style="background:${C[i]}"><span>${esc(t)}</span></div>`).join('')}</div>`}</div>
+ <div class="remote">${playing!==null?'<button class="dbtn" type="button" data-k="back">Back</button>':['left','up','down','right'].map(k=>`<button class="dbtn" type="button" data-k="${k}" aria-label="${k}">${{left:'←',up:'↑',down:'↓',right:'→'}[k]}</button>`).join('')+'<button class="dbtn pri" type="button" data-k="ok">OK</button>'}</div>`};
+ const key=k=>{if(playing!==null){if(k==='back'){playing=null;r()}return}if(k==='left'&&f%4)f--;if(k==='right'&&f%4<3)f++;if(k==='up'&&f>3)f-=4;if(k==='down'&&f<4)f+=4;if(k==='ok')playing=f;r()};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+ el.addEventListener('keydown',e=>{const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'ok',Backspace:'back',Escape:null}[e.key];if(m){e.preventDefault();key(m)}});r();
+};
+DEMO.finance=el=>{
+ let tx=[{amount:1200,category:'Paycheck',type:'income'},{amount:420,category:'Rent',type:'expense'},{amount:86.5,category:'Groceries',type:'expense'}],err=[];
+ const money=n=>'$'+n.toFixed(2);
+ const r=()=>{const inc=tx.filter(t=>t.type==='income').reduce((s,t)=>s+t.amount,0),exp=tx.filter(t=>t.type==='expense').reduce((s,t)=>s+t.amount,0);
+  const cats={};tx.filter(t=>t.type==='expense').forEach(t=>cats[t.category]=(cats[t.category]||0)+t.amount);const mx=Math.max(1,...Object.values(cats));
+  el.innerHTML=`<div class="dc"><form class="frm" novalidate><label>Amount<input id="fa" inputmode="decimal" placeholder="25.00"></label><label>Category<input id="fc" placeholder="Food"></label><label>Type<select id="ft"><option value="expense">Expense</option><option value="income">Income</option></select></label><button class="dbtn pri" type="submit">Add</button></form>
+  ${err.length?`<div class="errs"><b>400 Validation failed</b><ul>${err.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div>`:''}
+  <div class="sum"><div><span class="dk">Income</span><b>${money(inc)}</b></div><div><span class="dk">Expenses</span><b>${money(exp)}</b></div><div><span class="dk">Net</span><b style="color:${inc-exp>=0?'#96e8aa':'#ff6b8b'}">${money(inc-exp)}</b></div></div>
+  <div class="bars">${Object.entries(cats).map(([c,v])=>`<div class="br"><span>${esc(c)}</span><div><i style="width:${v/mx*100}%"></i></div><span>${money(v)}</span></div>`).join('')}</div>
+  <div class="txl">${tx.map((t,i)=>`<div><span>${esc(t.category)}</span><span class="${t.type}">${t.type==='income'?'+':'−'}${money(t.amount)}</span><button type="button" class="dlink" data-del="${i}" aria-label="Delete ${esc(t.category)}">Delete</button></div>`).join('')}</div></div>`};
+ el.addEventListener('submit',e=>{e.preventDefault();const a=parseFloat(el.querySelector('#fa').value),c=el.querySelector('#fc').value.trim(),t=el.querySelector('#ft').value;err=[];
+  if(isNaN(a))err.push('Amount must be a valid number');else if(a<=0)err.push('Amount must be greater than 0');
+  if(!c)err.push('Category cannot be empty');else if(c.length>50)err.push('Category must be 50 characters or less');
+  if(!err.length)tx.unshift({amount:a,category:c,type:t});r()});
+ el.addEventListener('click',e=>{const d=e.target.closest('[data-del]');if(d){tx.splice(+d.dataset.del,1);err=[];r()}});r();
+};
+DEMO.inventory=el=>{
+ let P=[['Laptop stand',12],['USB-C cable',40],['27" monitor',3]],orders=[],msg='';
+ const r=()=>{el.innerHTML=`<div class="dc"><div class="txl">${P.map(([n,s])=>`<div><span>${esc(n)}</span><span class="${s<5?'expense':''}">${s} in stock</span><span></span></div>`).join('')}</div>
+ <form class="frm" novalidate><label>Product<select id="ip">${P.map(([n],i)=>`<option value="${i}">${esc(n)}</option>`).join('')}</select></label><label>Quantity<input id="iq" inputmode="numeric" value="1"></label><button class="dbtn pri" type="submit">Place order</button></form>
+ ${msg?`<div class="${msg.startsWith('Order')?'ok':'errs'}">${esc(msg)}</div>`:''}
+ ${orders.length?`<div class="dk">Orders</div><div class="txl">${orders.map(o=>`<div><span>#${o[0]} ${esc(o[1])}</span><span>× ${o[2]}</span><span></span></div>`).join('')}</div>`:''}</div>`};
+ el.addEventListener('submit',e=>{e.preventDefault();const i=+el.querySelector('#ip').value,q=Number(el.querySelector('#iq').value);
+  if(!Number.isInteger(q)||q<=0)msg='Quantity must be a whole number greater than 0';else if(q>P[i][1])msg=`Not enough stock: only ${P[i][1]} left`;else{P[i][1]-=q;orders.unshift([1001+orders.length,P[i][0],q]);msg=`Order #${orders[0][0]} placed`}r()});r();
+};
+DEMO.rfid=el=>{
+ let log=[],door=null;
+ const C=[['A1:B2:C3:D4',true,'Staff card'],['9F:3C:11:07',false,'Unknown card']];
+ const r=()=>{el.innerHTML=`<div class="dc"><div class="drow"><div class="door ${door===null?'':door?'g':'d'}">${door===null?'Door locked':door?'Access granted':'Access denied'}</div><div class="chipr">${C.map((c,i)=>`<button class="dbtn" type="button" data-c="${i}">Tap ${esc(c[2])}</button>`).join('')}</div></div>
+ <div class="dk">SQLite log (newest first)</div><div class="txl mono">${log.length?log.map(l=>`<div><span>${l[0]}</span><span>${l[1]}</span><span class="${l[2]?'income':'expense'}">${l[2]?'GRANTED':'DENIED'}</span></div>`).join(''):'<div><span>No attempts yet. Tap a card.</span></div>'}</div></div>`};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=C[+b.dataset.c];door=c[1];log.unshift([now(),c[0],c[1]]);log=log.slice(0,6);r()});r();
+};
+
+const sheet=$('sheet');let lastFocus=null;
+const open=i=>{
+ const p=P[i];lastFocus=document.activeElement;
+ $('sArt').innerHTML=art(p,false,i);
+ const btns=p.code?`<a class="btn pri" href="${esc(p.code)}"><svg viewBox="0 0 18 18"><path d="M4 2.5v13l11-6.5z" fill="currentColor"/></svg>View code</a>`:'';
+ const list=arr=>arr.map(([t,d],k)=>`<div class="ep"><span class="n">${k+1}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`).join('');
+ const side=[p.users&&lens==='pm'?`<div><span>Built for: </span>${esc(p.users)}</div>`:'',p.role?`<div><span>Role: </span>${esc(p.role)}</div>`:'',`<div><span>Built with: </span>${esc(p.stack.join(', '))}</div>`].join('');
+ const body=lens==='pm'
+  ?`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.what)}</p>${p.next?`<p><b>What's next.</b> ${esc(p.next)}</p>`:''}</div><div class="side">${side}</div></div><div class="eps"><h3>Episodes: how it works</h3>${list(p.how)}</div>`
+  :`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.engline)}</p></div><div class="side">${side}</div></div><div class="eps"><h3>Episodes: how it's built</h3>${list(p.eps)}</div>`;
+ $('sBody').innerHTML=`<h2 id="sTitle">${esc(p.name)}</h2><div class="metaline"><b>${esc(p.status)}</b><span>${esc(p.kind)}</span></div>${btns?`<div class="acts">${btns}</div>`:''}<div class="demo"><h3>Try it <small>Live demo</small></h3><div id="demo"></div><p class="note">A working preview rebuilt for this page with sample data${p.id==='linkedup'?'; the real app calls the Gemini API':''}.</p></div>${body}`;
+ if(DEMO[p.id])DEMO[p.id]($('demo'));
+ sheet.classList.add('open');document.body.style.overflow='hidden';$('close').focus();
+};
+const close=()=>{sheet.classList.remove('open');document.body.style.overflow='';if(lastFocus)lastFocus.focus()};
+$('close').addEventListener('click',close);
+sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&sheet.classList.contains('open'))close()});
+$('t1').addEventListener('click',e=>{const b=e.target.closest('.poster');if(b)open(+b.dataset.i)});
+$('billOpen').addEventListener('click',()=>open(byId(FEAT[feat])));
+$('dots').addEventListener('click',e=>{const b=e.target.closest('button');if(b){feat=+b.dataset.i;setBill()}});
+$('genres').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;genre=b.dataset.g;renderGenres();renderMain()});
+document.querySelectorAll('.arr').forEach(b=>b.addEventListener('click',()=>{const t=$(b.dataset.t);t.scrollBy({left:+b.dataset.d*t.clientWidth*.85,behavior:'smooth'})}));
+document.querySelectorAll('.track').forEach(t=>t.addEventListener('keydown',e=>{if(e.target!==t)return;if(e.key==='ArrowRight')t.scrollBy({left:t.clientWidth*.85,behavior:'smooth'});if(e.key==='ArrowLeft')t.scrollBy({left:-t.clientWidth*.85,behavior:'smooth'})}));
+const nav=$('nav');const onScroll=()=>nav.classList.toggle('solid',scrollY>40);addEventListener('scroll',onScroll,{passive:true});onScroll();
+$('cp').addEventListener('click',async e=>{const b=e.currentTarget;try{await navigator.clipboard.writeText($('em').textContent);b.textContent='Copied'}catch(_){b.textContent='Select the address to copy'}setTimeout(()=>b.textContent='Copy email',2000)});
+const setLens=l=>{lens=l==='eng'?'eng':'pm';try{localStorage.setItem('ze-lens',lens)}catch(_){}document.querySelectorAll('#lens button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.l===lens));setBill();renderSkills();renderXP();renderMain()};
+$('lens').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setLens(b.dataset.l)});
+renderGenres();setLens(lens);
+}
+</script>
+</body>
+</html>
