@@ -7,7 +7,7 @@
 <meta name="description" content="Ezekiel Babara: computer science student at Georgia State building across product management and software engineering. Projects with live demos.">
 <meta property="og:title" content="Ezekiel Babara | Portfolio">
 <meta property="og:description" content="Product and engineering projects with live demos.">
-<script data-goatcounter="https://ezekielb8.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+<script data-goatcounter="https://ezekielb8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -188,6 +188,30 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
 .poster .cap em{font-style:normal;color:var(--ac);font-size:13px;font-weight:600}
 @media(max-width:860px){.hl{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:600px){.tile{font-size:10px}.sum b{font-size:15px}}
+.phone{width:min(360px,100%);height:min(720px,80svh);margin:0 auto;border-radius:44px;border:10px solid #2a2338;background:#000;position:relative;overflow:hidden;box-shadow:0 0 0 1px #4a4058,0 30px 60px -20px #000}
+.phone iframe{width:100%;height:100%;border:0;display:block;background:#15121c}
+.phone{border-top-width:30px}
+.notch{position:absolute;top:-22px;left:50%;transform:translateX(-50%);width:80px;height:14px;border-radius:8px;background:#000;z-index:2;pointer-events:none}
+.guide{display:grid;gap:6px;color:#f5f1ea}
+.gh{display:flex;justify-content:space-between;margin-bottom:4px;color:#cfc7da}
+.gh b{font:700 18px Outfit,sans-serif;color:#fff}
+.gr{display:grid;grid-template-columns:3em minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px;border-radius:10px;background:#ffffff0d;transition:transform .15s}
+.gr.on{background:#ffffff1f;box-shadow:0 0 0 2px #fff;transform:scale(1.01)}
+.gn{font:700 18px Outfit,sans-serif;color:#cfc7da}
+.gi{display:grid;gap:2px}
+.gi span{color:#cfc7da;font-size:13px}
+.gb{height:4px;background:#ffffff22;border-radius:2px;overflow:hidden;margin-top:4px}.gb i{display:block;height:100%}
+.gl{color:#cfc7da;font-size:13px;white-space:nowrap}
+.live{min-height:220px;display:grid;grid-template-rows:auto 1fr auto auto;gap:10px;background:radial-gradient(circle at 70% 30%,color-mix(in srgb,var(--c) 45%,transparent),transparent 60%),#0d0a18;border-radius:6px;padding:14px;color:#fff}
+.lv-top{display:flex;gap:12px;align-items:center;font-size:14px;color:#e6dff0}
+.lv-top span:last-child{margin-left:auto}
+.lvtag{background:#ff3b5c;color:#fff;font-weight:700;font-size:12px;padding:2px 8px;border-radius:4px}
+.lv-mid{display:grid;align-content:end;gap:4px}.lv-mid b{font:800 clamp(22px,3vw,30px) Outfit,sans-serif}.lv-mid span{color:#e6dff0}
+.lv-bar{height:5px;background:#ffffff26;border-radius:3px;overflow:hidden}.lv-bar i{display:block;height:100%;background:var(--c)}
+.lv-next{font-size:13px;color:#cfc7da}
+.billphone{position:absolute;right:max(5vw,24px);bottom:48px;z-index:1;display:none}
+.billphone .phone{width:300px;height:600px;border-width:8px;border-radius:38px}
+@media(min-width:1100px){.billphone.show{display:block}.bill.hasphone .art{opacity:.3}}
 </style>
 </head>
 <body>
@@ -200,6 +224,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
 
 <header class="bill g" id="top">
   <div class="art" id="billArt"></div>
+  <div class="billphone" id="billPhone" aria-label="Disciple app running live"></div>
   <div class="txt">
     <div class="tag">Featured project</div>
     <h1 id="billTitle"></h1>
@@ -265,11 +290,13 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
 <script>
 {
 const P=[
- {id:'disciple',name:'Disciple',status:'In development',kind:'Social mobile app',hue:[255,196,87],dark:'#33240a',
+ {id:'disciple',name:'Disciple',status:'MVP built',kind:'Social mobile app',hue:[255,196,87],dark:'#33240a',
   stack:['React Native','Expo','Supabase','PostgreSQL','JavaScript'],
   line:'Read the Bible with friends, one passage a day.',
-  what:'A consumer social reading app. Friends join a "bubble," read the same passage each day, unlock each other\'s takes once they\'ve read it, and keep a shared streak going. I\'m solo-designing it and own its flows and product decisions.',
-  engline:'A React Native app built with Expo on a Supabase backend that stores user data and reading activity, with Supabase Auth and Postgres row-level security.',
+  what:'A social Bible-reading app for small groups of friends. You join a "bubble," read the same passage each day, unlock everyone\'s takes once you\'ve read, and keep a shared streak alive. I\'m designing and building it solo and own every product decision.',
+  cs:[['The problem','Young Christians want to read the Bible consistently, but reading alone feels like homework, with no push or accountability. The apps people open every day are social, so faith ends up unshared.'],['Who it\'s for','College students and young adults, 18 to 30, starting with friends, family and church networks.'],['North star metric','Weekly Active Readers: the share of bubble members who read at least once a week. Also tracked: plan completion, D7 and D30 retention, and activation (joined a bubble and read within 24 hours).'],['Riskiest assumption','Seeing friends\' takes makes people read more consistently. The locked-takes mechanic is the MVP\'s test of it.'],['Product stance','Streaks serve the goal of knowing God, never the other way around. No shame-based streak loss; planned streak freezes instead.']],
+  ecs:[['Privacy in the database','Takes stay hidden until you\'ve read: a Postgres row-level security policy checks for your reading that day. Tested with two users, 0 takes visible before reading and 1 after.'],['Streaks are computed, not stored','A SQL function derives the streak from reading rows, so there\'s nothing to keep in sync or reset.'],['One call per screen','my_bubbles() returns everything Home needs in a single round trip.'],['Licensing-aware reader','8 public-domain translations, cached on the phone, with a hidden timer scaled to passage length before you can mark it read.']],
+  engline:'React Native with Expo SDK 58 on Supabase: Postgres, Auth and row-level security on every table, SQL functions for streaks and leaderboards, and a reader with 8 public-domain Bible translations.',
   users:'Friend groups who want to read together',role:'Solo: product and engineering',code:null,
   how:[['Bubbles','Friends join a group and read the same passage each day.'],['Unlock after reading','You see your friends\' takes only after you\'ve read the passage yourself.'],['Shared streak','The whole bubble keeps one streak going together.']],
   next:'Treating it as a real product: user research, a PRD, success metrics, then shipped code.',
@@ -285,10 +312,11 @@ const P=[
  {id:'zemio',name:'Zemio',status:'Built',kind:'Roku streaming channel',hue:[190,160,255],dark:'#1f1638',
   stack:['BrightScript','Roku SceneGraph'],
   line:'A self-hosted streaming catalog, on your TV.',
-  what:'A sideloaded Roku channel that brings a self-hosted streaming catalog to the TV, navigated entirely with the remote. Yes, I build actual streaming apps too.',
-  engline:'Written in BrightScript on Roku SceneGraph, with remote-driven navigation through a self-hosted catalog, sideloaded straight onto the device.',
-  users:'Viewers watching a personal library on TV',code:null,
-  how:[['Your catalog as a channel','A self-hosted library shows up on the TV like any other channel.'],['Remote first','Every screen is designed to be driven by the remote.']],
+  what:'A native Roku channel built from scratch: catalog browsing, search, a full detail and playback flow, and "My Channels," personal live TV that shuffles your own watchlist into channels that play continuously, like a network you programmed yourself. Yes, I build actual streaming apps too.',
+  ecs:[['Wall-clock scheduling','No stored "current episode" pointer. One function derives what\'s airing from the clock, so joining mid-episode and correcting drift come for free.'],['Deterministic daily shuffle','A seeded Fisher-Yates shuffle keyed to today\'s date plus a per-channel salt: stable all day, fresh tomorrow, nothing persisted.'],['Never block the UI','Every network call runs on a background Task node.'],['Working around the platform','Shelves and grids are hand-built from Poster and Label nodes because native list components rendered at zero size on this engine. Gradients and masks are pre-rendered PNGs, since SceneGraph has none.']],
+  engline:'About 4,700 lines of BrightScript on Roku SceneGraph: one Scene with every screen as a toggled group, background tasks for all network calls, local persistence in the Roku registry, and a wall-clock scheduler for live channels.',
+  users:'Viewers who want lean-back TV from their own watchlist',role:'Solo project',code:null,
+  how:[['Browse and watch','Catalogs, discover filters, search, and a detail view with seasons and episodes.'],['My Channels','Pick titles from My List into a named channel, and it plays back to back like live TV.'],['Cable-style guide','Every channel shows what\'s on now, with a live preview of the highlighted one.']],
   eps:[['SceneGraph UI','Screens built with Roku\'s SceneGraph framework.'],['BrightScript','Channel logic written in Roku\'s own language.'],['Sideloaded','Deployed straight to the device as a developer channel.']]},
  {id:'finance',name:'Finance Tracker',status:'Released',kind:'REST API and dashboard',hue:[150,232,170],dark:'#0d2a1a',
   stack:['Python','Flask','SQL','SQLAlchemy','SQLite','Chart.js'],
@@ -378,6 +406,7 @@ const setBill=()=>{
  $('billTitle').textContent=p.name;
  $('billMeta').innerHTML=`<b>${esc(p.status)}</b><span>${esc(p.kind)}</span><span>${esc(lens==='pm'&&p.users?'For: '+p.users:p.stack.slice(0,3).join(' · '))}</span>`;
  $('billText').textContent=lens==='pm'?p.what:p.engline;
+ const bp=$('billPhone');if(LIVE&&p.id==='disciple'){if(!bp.firstChild)setTimeout(()=>{if(!bp.firstChild)bp.innerHTML=phone()},1200);bp.classList.add('show');$('top').classList.add('hasphone')}else{bp.classList.remove('show');$('top').classList.remove('hasphone')}
  $('dots').innerHTML=FEAT.map((id,k)=>`<button type="button" data-i="${k}" aria-label="Feature ${esc(P[byId(id)].name)}" aria-current="${k===feat}"></button>`).join('');
 };
 const genres=['All',...new Set(P.flatMap(p=>p.stack))];
@@ -395,7 +424,10 @@ const renderSkills=()=>{$('skTitle').textContent=lens==='pm'?'Top product skills
 const renderXP=()=>{$('xpNote').textContent=lens==='pm'?'Highlights for product roles. Switch to Engineering for the technical side.':'Highlights for engineering roles. Switch to Product for the customer side.';$('xp').innerHTML=XP.map(x=>`<div class="job"><div class="when">${esc(x.when)}</div><div><h3>${esc(x.role)}</h3><div class="org">${esc(x.org)}</div><ul>${x[lens].map(b=>`<li>${esc(b)}</li>`).join('')}</ul></div></div>`).join('')};
 const DEMO={};
 const now=()=>{const d=new Date();return d.toTimeString().slice(0,8)};
+const LIVE=/github\.io$/.test(location.hostname);
+const phone=()=>`<div class="phone"><div class="notch"></div><iframe src="disciple/" title="Disciple, the real app running live" loading="lazy"></iframe></div>`;
 DEMO.disciple=el=>{
+ if(LIVE){el.innerHTML=phone()+'<p class="dk" style="margin:10px 0 0;text-align:center">This is the real Disciple app, built for the web from its React Native code. It runs on a demo backend with sample friends, so nothing you do touches real users. Try: open College Crew, tap Read, then Mark as read to unlock the takes.</p>';return}
  const F=[['Maya','Verse 5 hit different today. Asking for wisdom is allowed, not a weakness.'],['Jordan','Reading this before class was the move. Patience is the theme of my week.'],['Ken','Love how the whole chapter builds toward verse 5.']];
  let read=false,streak=6;
  const r=()=>{el.innerHTML=`<div class="dc"><div class="drow"><div><div class="dk">Today's passage · your bubble of 4</div><b style="font-size:18px">James 1:2–5</b></div><div class="pill">Bubble streak: <b>${streak} days</b></div></div>
@@ -414,13 +446,36 @@ DEMO.linkedup=el=>{
  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.v){v=t.dataset.v;plan=null}if(t.dataset.b){b=t.dataset.b;plan=null}if(t.dataset.a==='go')plan=IDEAS[v][b];r()});r();
 };
 DEMO.zemio=el=>{
- const T=['Home movies','Road trip 2025','Concert live','Family reunion','Graduation','Beach day','Game night','Studio session'],C=['#ff6b8b','#5ec8ff','#ffc457','#96e8aa','#bea0ff','#ff965a','#5ec8ff','#ff6b8b'];
- let f=0,playing=null;
- const r=()=>{el.innerHTML=`<div class="tv" tabindex="0" aria-label="Zemio TV preview. Use the arrow keys and Enter.">${playing!==null?`<div class="play"><div class="dk">Now playing</div><b style="font-size:22px">${esc(T[playing])}</b><div class="bar"><i></i></div></div>`:`<div class="dk" style="color:#cfc7da">Zemio · My library</div><div class="tiles">${T.map((t,i)=>`<div class="tile${i===f?' on':''}" style="background:${C[i]}"><span>${esc(t)}</span></div>`).join('')}</div>`}</div>
- <div class="remote">${playing!==null?'<button class="dbtn" type="button" data-k="back">Back</button>':['left','up','down','right'].map(k=>`<button class="dbtn" type="button" data-k="${k}" aria-label="${k}">${{left:'←',up:'↑',down:'↓',right:'→'}[k]}</button>`).join('')+'<button class="dbtn pri" type="button" data-k="ok">OK</button>'}</div>`};
- const key=k=>{if(playing!==null){if(k==='back'){playing=null;r()}return}if(k==='left'&&f%4)f--;if(k==='right'&&f%4<3)f++;if(k==='up'&&f>3)f-=4;if(k==='down'&&f<4)f+=4;if(k==='ok')playing=f;r()};
+ // Port of Zemio's BrightScript scheduler: seededShuffle(), channelSeedSalt(), todaySeed(), computeNowPlaying().
+ const seededShuffle=(arr,seed)=>{const out=arr.slice();let st=seed<=0?1:seed;for(let i=out.length-1;i>=1;i--){st=(st*1103515245+12345)%2147483647;if(st<0)st=-st;const j=st%(i+1);[out[i],out[j]]=[out[j],out[i]]}return out};
+ const salt=id=>[...id].reduce((s,c)=>s+c.charCodeAt(0),0);
+ const todaySeed=()=>{const d=new Date();return d.getFullYear()*10000+(d.getMonth()+1)*100+d.getDate()};
+ const midnight=()=>{const d=new Date();d.setHours(0,0,0,0);return d.getTime()/1000};
+ const EP=2520;
+ const show=(name,n,col)=>Array.from({length:n},(_,i)=>({title:name,ep:`S1 E${i+1}`,dur:EP,col}));
+ const CH=[
+  {id:'ch101',num:101,name:'Comfort Sitcoms',eps:[...show('Dorm Room 4B',6,'#ff6b8b'),...show('The Night Shift',5,'#ffc457'),...show('Corner Diner',5,'#5ec8ff')]},
+  {id:'ch102',num:102,name:'Mystery Night',eps:[...show('Harbor Detectives',6,'#bea0ff'),...show('Cold Case Files',5,'#5ec8ff'),{title:'The Last Train',ep:'Movie',dur:6300,col:'#ff965a'}]},
+  {id:'ch103',num:103,name:'Sunday Movies',eps:[{title:'Summer of Static',ep:'Movie',dur:6300,col:'#ffc457'},{title:'Paper Planets',ep:'Movie',dur:5880,col:'#96e8aa'},{title:'Midnight Diner',ep:'Movie',dur:7020,col:'#ff6b8b'},{title:'North Line',ep:'Movie',dur:6600,col:'#5ec8ff'}]},
+  {id:'ch104',num:104,name:'Docs & Space',eps:[...show('Deep Orbit',6,'#5ec8ff'),...show('Built by Hand',6,'#96e8aa')]}
+ ].map(c=>({...c,sched:seededShuffle(c.eps,todaySeed()+salt(c.id))}));
+ const nowPlaying=ch=>{const total=ch.sched.reduce((s,e)=>s+e.dur,0);let el=((Date.now()/1000-midnight())%total+total)%total,cur=0;for(let k=0;k<ch.sched.length;k++){const e=ch.sched[k];if(el<cur+e.dur)return{e,off:el-cur,next:ch.sched[(k+1)%ch.sched.length]};cur+=e.dur}return{e:ch.sched[0],off:0,next:ch.sched[1]}};
+ const mm=s=>{s=Math.floor(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+ let f=0,tuned=null,timer=null;
+ const r=()=>{
+  const clock=new Date().toLocaleTimeString([],{hour:'numeric',minute:'2-digit'});
+  if(tuned!==null){const ch=CH[tuned],n=nowPlaying(ch);
+   el.querySelector('.tv').innerHTML=`<div class="live" style="--c:${n.e.col}"><div class="lv-top"><span class="lvtag">LIVE</span><span>${ch.num} ${esc(ch.name)}</span><span>${clock}</span></div><div class="lv-mid"><b>${esc(n.e.title)}</b><span>${esc(n.e.ep)} · joined ${mm(n.off)} in</span></div><div class="lv-bar"><i style="width:${n.off/n.e.dur*100}%"></i></div><div class="lv-next">Up next: ${esc(n.next.title)} ${esc(n.next.ep)}</div></div>`;
+  }else{
+   el.querySelector('.tv').innerHTML=`<div class="guide"><div class="gh"><b>My Channels</b><span>${clock}</span></div>${CH.map((ch,i)=>{const n=nowPlaying(ch);return `<div class="gr${i===f?' on':''}"><span class="gn">${ch.num}</span><div class="gi"><b>${esc(ch.name)}</b><span>On now: ${esc(n.e.title)} · ${esc(n.e.ep)}</span><div class="gb"><i style="width:${n.off/n.e.dur*100}%;background:${n.e.col}"></i></div></div><span class="gl">${mm(n.e.dur-n.off)} left</span></div>`}).join('')}</div>`;
+  }
+  el.querySelector('.remote').innerHTML=tuned!==null?'<button class="dbtn" type="button" data-k="back">Back to guide</button>':'<button class="dbtn" type="button" data-k="up" aria-label="Up">↑</button><button class="dbtn" type="button" data-k="down" aria-label="Down">↓</button><button class="dbtn pri" type="button" data-k="ok">Tune in</button>';
+ };
+ el.innerHTML=`<div class="tv" tabindex="0" aria-label="Zemio guide. Use up, down and Enter."></div><div class="remote"></div><p class="dk" style="margin:10px 0 0">This guide runs Zemio's real scheduling logic, ported from BrightScript: each channel is shuffled once a day from today's date, and "on now" is worked out from the wall clock, so tuning in joins mid-episode like real TV. Shows are fictional stand-ins.</p>`;
+ const key=k=>{if(tuned!==null){if(k==='back'){tuned=null;r()}return}if(k==='up'&&f>0)f--;if(k==='down'&&f<CH.length-1)f++;if(k==='ok')tuned=f;r()};
  el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
- el.addEventListener('keydown',e=>{const m={ArrowLeft:'left',ArrowRight:'right',ArrowUp:'up',ArrowDown:'down',Enter:'ok',Backspace:'back',Escape:null}[e.key];if(m){e.preventDefault();key(m)}});r();
+ el.addEventListener('keydown',e=>{const m={ArrowUp:'up',ArrowDown:'down',Enter:'ok',Backspace:'back',Escape:'back'}[e.key];if(m){e.preventDefault();e.stopPropagation();key(m)}});
+ r();timer=setInterval(()=>{if(!document.body.contains(el))return clearInterval(timer);r()},1000);
 };
 DEMO.finance=el=>{
  let tx=[{amount:1200,category:'Paycheck',type:'income'},{amount:420,category:'Rent',type:'expense'},{amount:86.5,category:'Groceries',type:'expense'}],err=[];
@@ -463,9 +518,9 @@ const open=i=>{
  const list=arr=>arr.map(([t,d],k)=>`<div class="ep"><span class="n">${k+1}</span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></div>`).join('');
  const side=[p.users&&lens==='pm'?`<div><span>Built for: </span>${esc(p.users)}</div>`:'',p.role?`<div><span>Role: </span>${esc(p.role)}</div>`:'',`<div><span>Built with: </span>${esc(p.stack.join(', '))}</div>`].join('');
  const body=lens==='pm'
-  ?`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.what)}</p>${p.next?`<p><b>What's next.</b> ${esc(p.next)}</p>`:''}</div><div class="side">${side}</div></div><div class="eps"><h3>Episodes: how it works</h3>${list(p.how)}</div>`
-  :`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.engline)}</p></div><div class="side">${side}</div></div><div class="eps"><h3>Episodes: how it's built</h3>${list(p.eps)}</div>`;
- $('sBody').innerHTML=`<h2 id="sTitle">${esc(p.name)}</h2><div class="metaline"><b>${esc(p.status)}</b><span>${esc(p.kind)}</span></div>${btns?`<div class="acts">${btns}</div>`:''}<div class="demo"><h3>Try it <small>Live demo</small></h3><div id="demo"></div><p class="note">A working preview rebuilt for this page with sample data${p.id==='linkedup'?'; the real app calls the Gemini API':''}.</p></div>${body}`;
+  ?`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.what)}</p>${p.next?`<p><b>What's next.</b> ${esc(p.next)}</p>`:''}</div><div class="side">${side}</div></div>${p.cs?`<div class="eps"><h3>The case study</h3>${list(p.cs)}</div>`:''}<div class="eps"><h3>Episodes: how it works</h3>${list(p.how)}</div>`
+  :`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.engline)}</p></div><div class="side">${side}</div></div><div class="eps"><h3>Episodes: how it's built</h3>${list(p.eps)}</div>${p.ecs?`<div class="eps"><h3>Engineering decisions</h3>${list(p.ecs)}</div>`:''}`;
+ $('sBody').innerHTML=`<h2 id="sTitle">${esc(p.name)}</h2><div class="metaline"><b>${esc(p.status)}</b><span>${esc(p.kind)}</span></div>${btns?`<div class="acts">${btns}</div>`:''}<div class="demo"><h3>${p.id==='disciple'&&LIVE?'The real app':'Try it'} <small>Live demo</small></h3><div id="demo"></div>${p.id==='disciple'&&LIVE||p.id==='zemio'?'':`<p class="note">A working preview rebuilt for this page with sample data${p.id==='linkedup'?'; the real app calls the Gemini API':''}.</p>`}</div>${body}`;
  if(DEMO[p.id])DEMO[p.id]($('demo'));
  sheet.classList.add('open');document.body.style.overflow='hidden';$('close').focus();
 };
