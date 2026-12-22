@@ -361,15 +361,47 @@ const P=[
   how:[['Products','Add, edit and remove products.'],['Orders','Create and manage orders.']],
   eps:[['Object-oriented design','Products and orders modeled as Java classes.'],['JDBC','A relational database integrated through JDBC.'],['Validation','Input checks and error handling in the backend.']]},
  {id:'rfid',name:'RFID Access',status:'Built',kind:'Hardware and software',hue:[255,150,90],dark:'#331808',
-  stack:['C/C++','Python','SQLite'],
+  stack:['Arduino','C/C++','Python','SQLite'],
   line:'A card reader that logs every door attempt.',
   what:'An RFID access control system that records every access attempt with a timestamp.',
   engline:'Reader code in C/C++ and a Python serial listener that logs every access attempt, with its timestamp, to a SQLite database.',
   code:null,
   how:[['Tap a card','Each access attempt is captured as it happens.'],['Full history','Every attempt is stored with a timestamp.']],
-  eps:[['Reader code','Written in C/C++.'],['Serial listener','Python reads each event from the reader.'],['SQLite log','Every attempt saved with its timestamp.']]}
+  eps:[['Reader code','Written in C/C++.'],['Serial listener','Python reads each event from the reader.'],['SQLite log','Every attempt saved with its timestamp.']]},
+ {id:'smarthome',name:'Smart Home Monitor',status:'Built',kind:'Hardware and software',hue:[130,190,255],dark:'#0d1f3a',
+  stack:['Arduino','C/C++','Python'],
+  line:'Sensors that notice when something at home changes.',
+  what:'A home monitoring system that reads temperature, motion and light in real time, and sets off lights and buzzers when a reading crosses its limit.',
+  engline:'An Arduino Uno R3 programmed in C/C++ reads the sensors and triggers LEDs and buzzers at set thresholds. A Python script receives the readings over serial for logging and basic charts.',
+  code:null,
+  how:[['Sense','Temperature, motion and light are read in real time.'],['Alert','LEDs and buzzers go off when a reading passes its limit.'],['Look back','Readings are logged and charted.']],
+  eps:[['Sensor code','C/C++ on an Arduino Uno R3.'],['Thresholds','Readings are compared with set limits to trigger outputs.'],['Serial to Python','Readings stream to a script for logging and visualization.']]},
+ {id:'tetris',name:'Tetris',status:'Built',kind:'Python game',hue:[200,140,255],dark:'#25123d',
+  stack:['Python'],
+  line:'The classic, rebuilt from scratch.',
+  what:'A fully playable version of Tetris, built to learn how games keep time, take input and draw the screen.',
+  engline:'A Python version of Tetris using object-oriented design, with an event loop for timing and input, and its own game logic and rendering.',
+  code:null,
+  how:[['Move and rotate','Steer each piece as it falls.'],['Clear lines','Fill a row and it disappears.']],
+  eps:[['Object-oriented design','Game logic organized with OOP principles.'],['Event loop','Handles timing and player input.'],['Rendering','Draws the board as it changes.']]},
+ {id:'scrabble',name:'Scrabble Word Scorer',status:'Built',kind:'Python command-line tool',hue:[240,205,140],dark:'#33260f',
+  stack:['Python'],
+  line:'Type a word, get its score.',
+  what:'A command-line program that works out what a word is worth using the official Scrabble point values.',
+  engline:'A Python command-line program that scores any word from the official letter values and validates what you type.',
+  code:null,
+  how:[['Type a word','Any word you like.'],['See the score','Letter values are added up for you.']],
+  eps:[['Letter values','The official Scrabble points for each letter.'],['Validation','Checks the input before scoring it.']]},
+ {id:'password',name:'Password Strengthener',status:'Built',kind:'Python tool',hue:[120,230,180],dark:'#0b2c20',
+  stack:['Python'],
+  line:'Turns a weak password into a less guessable one.',
+  what:'A small tool that strengthens weak passwords by swapping common characters and adding symbols.',
+  engline:'A Python tool that replaces common characters and appends symbols to a weak password.',
+  code:null,
+  how:[['Enter a weak password','Something short and simple.'],['Get a stronger one','Characters are swapped and symbols added.']],
+  eps:[['Character swaps','Common letters are replaced.'],['Added symbols','Symbols are appended to the end.']]}
 ];
-const PMORDER=['disciple','wardrobe','linkedup','zemio','finance','inventory','rfid'],ENGORDER=['disciple','wardrobe','finance','linkedup','zemio','inventory','rfid'];
+const PMORDER=['disciple','wardrobe','linkedup','zemio','finance','inventory','rfid','smarthome','tetris','scrabble','password'],ENGORDER=['disciple','wardrobe','finance','linkedup','zemio','inventory','rfid','smarthome','tetris','scrabble','password'];
 const XP=[
  {role:'Professional Technical Support Intern, Tax Technical Team',org:'Wolters Kluwer, Tax & Accounting · Kennesaw, GA (hybrid)',when:'Oct 2026 – Present',
   pm:['Turn recurring customer issues into knowledge-base articles and product feedback for product teams','Test new releases against real customer workflows','Support enterprise tax software (CCH ProSystem fx, Axcess Tax) for CPA firms across desktop and cloud'],
@@ -411,6 +443,16 @@ const motif=(p,r)=>{
   [[178,c2],[228,c],[278,c2]].forEach(([x,k])=>{o+=`<path d="M${x} 44 v10 m-20 14 l20 -14 l20 14" stroke="#fff" stroke-width="2" fill="none"/><path d="M${x-10} 64 L${x-23} 74 L${x-17} 90 L${x-11} 86 V130 H${x+11} V86 L${x+17} 90 L${x+23} 74 L${x+10} 64 Q${x} 74 ${x-10} 64Z" fill="${k}" stroke="${p.dark}" stroke-width="1.5"/>`});
  }else if(p.id==='inventory'){
   [[160,100],[200,100],[240,100],[180,62],[220,62],[200,24]].forEach(([x,y],i)=>{o+=`<rect x="${x}" y="${y}" width="38" height="36" rx="3" fill="${i%2?c:c2}" stroke="${p.dark}" stroke-width="2"/><path d="M${x+12} ${y} v10 h14 v-10" fill="${p.dark}" opacity=".35"/>`});
+ }else if(p.id==='smarthome'){
+  o+=`<path d="M158 88 L225 36 L292 88 V146 H158Z" fill="${c2}" stroke="${c}" stroke-width="3" stroke-linejoin="round"/><rect x="211" y="106" width="28" height="40" rx="3" fill="${p.dark}"/><circle cx="225" cy="78" r="6" fill="#fff"/>`;
+  for(let k=1;k<3;k++)o+=`<path d="M${225-k*11} ${78-k*4} a${k*12} ${k*12} 0 0 1 ${k*22} 0" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round" opacity="${1-k*.25}"/>`;
+ }else if(p.id==='tetris'){
+  [[0,5,1],[1,5,1],[1,4,1],[2,5,1],[3,5,0],[4,5,0],[3,4,0],[4,4,0],[5,5,2],[5,4,2],[5,3,2],[5,2,2],[2,1,1],[3,1,1],[3,0,1],[4,1,1]].forEach(([x,y,k])=>{o+=`<rect x="${164+x*22}" y="${16+y*22}" width="20" height="20" rx="3" fill="${k===2?'#fff':k?c:c2}"/>`});
+ }else if(p.id==='scrabble'){
+  [['W',4],['O',1],['R',1],['D',2]].forEach(([l,v],i)=>{o+=`<g transform="rotate(${[-6,3,-3,5][i]} ${170+i*38} 82)"><rect x="${153+i*38}" y="64" width="34" height="38" rx="5" fill="#fff3d6"/><text x="${168+i*38}" y="91" text-anchor="middle" font-family="Outfit,sans-serif" font-weight="800" font-size="21" fill="${p.dark}">${l}</text><text x="${182+i*38}" y="98" text-anchor="middle" font-family="Inter,sans-serif" font-weight="600" font-size="8" fill="${p.dark}">${v}</text></g>`});
+ }else if(p.id==='password'){
+  o+=`<path d="M205 76 V58 a22 22 0 0 1 44 0 V76" stroke="#fff" stroke-width="7" fill="none"/><rect x="190" y="74" width="74" height="58" rx="10" fill="${c}"/>`;
+  for(let k=0;k<4;k++)o+=`<circle cx="${206+k*14}" cy="103" r="4.5" fill="${p.dark}"/>`;
  }else{
   o+=`<rect x="160" y="60" width="72" height="46" rx="8" fill="#fff" transform="rotate(-12 196 83)"/><rect x="170" y="70" width="18" height="14" rx="2" fill="${c}" transform="rotate(-12 196 83)"/>`;
   for(let k=0;k<3;k++)o+=`<path d="M${248+k*14} ${60-k*6} q14 23 0 46" stroke="${c}" stroke-width="4" fill="none" opacity="${1-k*.25}"/>`;
@@ -554,6 +596,53 @@ DEMO.rfid=el=>{
  el.addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(!b)return;const c=C[+b.dataset.c];door=c[1];log.unshift([now(),c[0],c[1]]);log=log.slice(0,6);r()});r();
 };
 
+DEMO.smarthome=el=>{
+ const S=[['temp','Temperature',50,100,72,'°F',v=>v>85],['light','Light level',0,100,60,'%',v=>v<20]];
+ const val={temp:72,light:60};let motion=false,log=[];
+ el.innerHTML=`<div class="dc">${S.map(([k,n,a,b,v])=>`<label class="dk" style="display:grid;gap:4px">${n}: <output id="so-${k}" style="color:var(--ink);font-weight:600"></output><input type="range" id="s-${k}" min="${a}" max="${b}" value="${v}" style="width:100%;height:32px;accent-color:var(--ac)"></label>`).join('')}<button class="dbtn" type="button" id="s-m" aria-pressed="false"></button><div class="door" id="s-a" aria-live="polite"></div><div class="dk">Serial log (newest first)</div><div class="txl mono" id="s-l"></div></div>`;
+ const q=x=>el.querySelector('#'+x);
+ const r=add=>{const al=S.filter(x=>x[6](val[x[0]])).map(x=>x[0]==='temp'?'too hot':'too dark');if(motion)al.push('motion detected');
+  S.forEach(x=>q('so-'+x[0]).textContent=val[x[0]]+x[5]);q('s-m').textContent=motion?'Stop motion':'Trigger motion';q('s-m').setAttribute('aria-pressed',motion);
+  q('s-a').textContent=al.length?'LED and buzzer on: '+al.join(', '):'All readings normal';q('s-a').className='door '+(al.length?'d':'g');
+  if(add){log.unshift(`${now()} temp=${val.temp} light=${val.light} motion=${motion?1:0}`);log=log.slice(0,5)}
+  q('s-l').innerHTML=(log.length?log:['Move a slider to send a reading.']).map(l=>`<div><span>${l}</span></div>`).join('')};
+ S.forEach(x=>{q('s-'+x[0]).addEventListener('input',e=>{val[x[0]]=+e.target.value;r()});q('s-'+x[0]).addEventListener('change',()=>r(true))});
+ q('s-m').addEventListener('click',()=>{motion=!motion;r(true)});r();
+};
+DEMO.tetris=el=>{
+ const W=10,H=18,Z=18,COL=['#5ec8ff','#ffc457','#bea0ff','#96e8aa','#ff6b8b','#7f9cff','#ff965a'];
+ const T=[[[1,1,1,1]],[[1,1],[1,1]],[[0,1,0],[1,1,1]],[[0,1,1],[1,1,0]],[[1,1,0],[0,1,1]],[[1,0,0],[1,1,1]],[[0,0,1],[1,1,1]]];
+ let g,p,lines,over,on=false,last=0;
+ el.innerHTML=`<div class="dc" style="justify-items:center"><div class="dk" aria-live="polite" id="tm"></div><canvas width="${W*Z}" height="${H*Z}" tabindex="0" role="img" aria-label="Tetris board. Use the arrow keys or the buttons below." style="border:4px solid #2a2338;border-radius:10px;background:#0d0a18;max-width:100%"></canvas><div class="remote" style="justify-content:center"><button class="dbtn" type="button" data-k="l" aria-label="Move left">←</button><button class="dbtn" type="button" data-k="u">Rotate</button><button class="dbtn" type="button" data-k="r" aria-label="Move right">→</button><button class="dbtn" type="button" data-k="d" aria-label="Move down">↓</button><button class="dbtn" type="button" data-k="x">Drop</button></div><button class="dbtn pri" type="button" data-k="s" style="justify-self:center">Start</button></div>`;
+ const cv=el.querySelector('canvas'),x=cv.getContext('2d'),sb=el.querySelector('[data-k=s]');
+ const hit=(m,a,b)=>m.some((row,j)=>row.some((v,i)=>v&&(a+i<0||a+i>=W||b+j>=H||(b+j>=0&&g[b+j][a+i]))));
+ const spawn=()=>{const k=Math.floor(Math.random()*7),m=T[k];p={m,k,a:Math.floor((W-m[0].length)/2),b:0};if(hit(m,p.a,p.b)){over=true;on=false}};
+ const draw=()=>{x.clearRect(0,0,cv.width,cv.height);const c=(i,j,k)=>{x.fillStyle=COL[k];x.fillRect(i*Z+1,j*Z+1,Z-2,Z-2)};g.forEach((r,j)=>r.forEach((v,i)=>v&&c(i,j,v-1)));if(p)p.m.forEach((r,j)=>r.forEach((v,i)=>v&&c(p.a+i,p.b+j,p.k)));
+  const t=over?`Game over. Lines cleared: ${lines}`:`Lines cleared: ${lines}`,tm=el.querySelector('#tm');if(tm.textContent!==t)tm.textContent=t;sb.textContent=over?'Play again':on?'Pause':p?'Resume':'Start'};
+ const lock=()=>{p.m.forEach((r,j)=>r.forEach((v,i)=>{if(v)g[p.b+j][p.a+i]=p.k+1}));const keep=g.filter(r=>r.some(v=>!v));lines+=H-keep.length;g=[...Array.from({length:H-keep.length},()=>Array(W).fill(0)),...keep];spawn()};
+ const down=()=>{if(hit(p.m,p.a,p.b+1)){lock();return false}p.b++;return true};
+ const reset=()=>{g=Array.from({length:H},()=>Array(W).fill(0));p=null;lines=0;over=false};
+ const loop=t=>{if(!on)return;if(!document.body.contains(cv)||!$('sheet').classList.contains('open')){on=false;return}if(t-last>Math.max(150,650-lines*20)){last=t;down();draw()}if(on)requestAnimationFrame(loop)};
+ const key=k=>{if(k==='s'){if(on)on=false;else{if(over)reset();if(!p)spawn();on=true;last=performance.now();requestAnimationFrame(loop);cv.focus({preventScroll:true})}draw();return}
+  if(!on)return;if(k==='l'&&!hit(p.m,p.a-1,p.b))p.a--;if(k==='r'&&!hit(p.m,p.a+1,p.b))p.a++;if(k==='d')down();if(k==='x')while(down());
+  if(k==='u'){const m=p.m[0].map((_,i)=>p.m.map(r=>r[i]).reverse());for(const s of[0,-1,1,-2])if(!hit(m,p.a+s,p.b)){p.m=m;p.a+=s;break}}draw()};
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-k]');if(b)key(b.dataset.k)});
+ cv.addEventListener('keydown',e=>{const k={ArrowLeft:'l',ArrowRight:'r',ArrowDown:'d',ArrowUp:'u',' ':'x'}[e.key];if(k){e.preventDefault();key(k)}});
+ reset();draw();
+};
+DEMO.scrabble=el=>{
+ const V={};[['AEIOULNSTR',1],['DG',2],['BCMP',3],['FHVWY',4],['K',5],['JX',8],['QZ',10]].forEach(([l,n])=>[...l].forEach(c=>V[c]=n));
+ el.innerHTML=`<div class="dc"><div class="frm"><label>Word<input id="sw" value="product" maxlength="15" autocomplete="off" spellcheck="false"></label></div><div id="sr" class="dc" aria-live="polite"></div></div>`;
+ const r=()=>{const w=el.querySelector('#sw').value.trim().toUpperCase();el.querySelector('#sr').innerHTML=!w?'<p class="dk" style="margin:0">Type a word to score it.</p>':/[^A-Z]/.test(w)?'<div class="errs">Use letters only.</div>':`<div class="chipr">${[...w].map(c=>`<span style="background:#fff3d6;color:#33260f;border-radius:6px;padding:6px 10px;font-weight:700">${c} <small>${V[c]}</small></span>`).join('')}</div><b style="font-size:20px">${[...w].reduce((s,c)=>s+V[c],0)} points</b>`};
+ el.addEventListener('input',r);r();
+};
+DEMO.password=el=>{
+ const M={a:'@',e:'3',i:'!',o:'0',s:'$'};
+ el.innerHTML=`<div class="dc"><div class="frm"><label>Made-up weak password<input id="pw" value="sunshine" maxlength="30" autocomplete="off" autocapitalize="off" spellcheck="false"></label></div><div class="ok" aria-live="polite"><span class="dk">Strengthened</span><br><b id="pr" style="font:600 18px ui-monospace,Menlo,monospace;overflow-wrap:anywhere"></b></div><p class="dk" style="margin:0">Don't type a real password. For real accounts, a password manager's random passwords are safer than swapped letters.</p></div>`;
+ const r=()=>{const w=el.querySelector('#pw').value;el.querySelector('#pr').textContent=w?[...w].map(c=>M[c.toLowerCase()]||c).join('')+'#&!':'Type something above'};
+ el.addEventListener('input',r);r();
+};
+
 const sheet=$('sheet');let lastFocus=null;
 const open=i=>{
  const p=P[i];lastFocus=document.activeElement;
@@ -564,7 +653,7 @@ const open=i=>{
  const body=lens==='pm'
   ?`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.what)}</p>${p.next?`<p><b>What's next.</b> ${esc(p.next)}</p>`:''}</div><div class="side">${side}</div></div>${p.cs?`<div class="eps"><h3>The case study</h3>${list(p.cs)}</div>`:''}<div class="eps"><h3>Episodes: how it works</h3>${list(p.how)}</div>`
   :`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.engline)}</p></div><div class="side">${side}</div></div><div class="eps"><h3>Episodes: how it's built</h3>${list(p.eps)}</div>${p.ecs?`<div class="eps"><h3>Engineering decisions</h3>${list(p.ecs)}</div>`:''}`;
- $('sBody').innerHTML=`<h2 id="sTitle">${esc(p.name)}</h2><div class="metaline"><b>${esc(p.status)}</b><span>${esc(p.kind)}</span></div>${btns?`<div class="acts">${btns}</div>`:''}<div class="demo"><h3>${p.id==='disciple'&&LIVE?'The real app':'Try it'} <small>${p.id==='disciple'&&LIVE?'Live app':p.id==='zemio'?'Interactive demo':'Interactive preview'}</small></h3><div id="demo"></div>${p.id==='disciple'&&LIVE||p.id==='zemio'?'':`<p class="note">A working preview rebuilt for this page with sample data${p.id==='linkedup'?'; the real app calls the Gemini API':''}.</p>`}</div>${body}`;
+ $('sBody').innerHTML=`<h2 id="sTitle">${esc(p.name)}</h2><div class="metaline"><b>${esc(p.status)}</b><span>${esc(p.kind)}</span></div>${btns?`<div class="acts">${btns}</div>`:''}<div class="demo"><h3>${p.id==='disciple'&&LIVE?'The real app':'Try it'} <small>${p.id==='disciple'&&LIVE?'Live app':p.id==='zemio'?'Interactive demo':'Interactive preview'}</small></h3><div id="demo"></div>${p.id==='disciple'&&LIVE||p.id==='zemio'?'':`<p class="note">A working preview rebuilt for this page${['tetris','scrabble','password'].includes(p.id)?'; the original is written in Python':' with sample data'}${p.id==='linkedup'?'; the real app calls the Gemini API':''}.</p>`}</div>${body}`;
  if(DEMO[p.id])DEMO[p.id]($('demo'));
  sheet.classList.add('open');document.body.style.overflow='hidden';$('close').focus();
 };
