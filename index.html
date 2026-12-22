@@ -3,10 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ezekiel Babara</title>
-<meta name="description" content="Ezekiel Babara: computer science student at Georgia State building across product management and software engineering. Projects with live demos.">
-<meta property="og:title" content="Ezekiel Babara | Portfolio">
-<meta property="og:description" content="Product and engineering projects with live demos.">
+<title>Ezekiel Babara | Product management portfolio</title>
+<meta name="description" content="Ezekiel Babara is a computer science student at Georgia State looking for product management roles. Case studies, product decisions and interactive demos.">
+<link rel="canonical" href="https://ezekielb8.github.io/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 26'%3E%3Crect width='26' height='26' rx='7' fill='%23ff6b8b'/%3E%3Cpath d='M10 7.5v11l9-5.5z' fill='%231a0d12'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://ezekielb8.github.io/">
+<meta property="og:title" content="Ezekiel Babara | Product management portfolio">
+<meta property="og:description" content="Case studies, product decisions and interactive demos from a computer science student who builds the products too.">
+<meta property="og:image" content="https://ezekielb8.github.io/social-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <script data-goatcounter="https://ezekielb8.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,7 +51,10 @@ nav .links a:hover{color:var(--ink)}
 .bill::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#121018f5 0%,#121018c0 34%,#12101800 68%),linear-gradient(0deg,var(--bg) 0%,#12101800 38%)}
 .bill .txt{max-width:560px}
 .tag{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;color:var(--ac)}
-.bill h1{font-size:clamp(40px,6vw,76px);margin:10px 0 12px}
+.who{margin-bottom:28px}
+.who h1{font-size:clamp(40px,5.4vw,70px);margin:0 0 12px}
+.who p{font-size:19px;margin:0;max-width:44ch}
+.bill .ftitle{font-size:clamp(28px,3vw,38px);margin:6px 0 8px}
 .metaline{display:flex;flex-wrap:wrap;gap:6px 14px;color:var(--sub);font-size:15px;margin-bottom:12px}
 .metaline b{color:var(--ink);font-weight:600}
 .bill p{font-size:17px;margin:0 0 22px;max-width:52ch}
@@ -79,7 +90,7 @@ nav .links a:hover{color:var(--ink)}
 .empty{color:var(--sub);padding:30px 0}
 .top10{flex:0 0 clamp(200px,20vw,260px);scroll-snap-align:start}
 .rank{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:end}
-.rank .num{font:800 clamp(90px,9vw,130px)/.8 Outfit,sans-serif;color:var(--bg);-webkit-text-stroke:2px var(--sub);margin-right:-14px}
+.rank .num{width:.72em;font:800 clamp(90px,9vw,130px)/.8 Outfit,sans-serif;color:var(--bg);-webkit-text-stroke:2px var(--sub);margin-right:-14px}
 .rank .sk{position:relative;z-index:1;aspect-ratio:3/4;border-radius:12px;padding:14px;display:grid;align-content:end;gap:4px}
 .rank .sk b{font:700 20px Outfit,sans-serif}
 .rank .sk span{font-size:13px}
@@ -226,8 +237,12 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
   <div class="art" id="billArt"></div>
   <div class="billphone" id="billPhone" aria-label="Disciple app running live"></div>
   <div class="txt">
+    <div class="who">
+      <h1>Ezekiel Babara</h1>
+      <p>I work out what people need, then build it. Computer science student at Georgia State, graduating May 2027. Looking for product management roles, and open to software engineering.</p>
+    </div>
     <div class="tag">Featured project</div>
-    <h1 id="billTitle"></h1>
+    <h2 class="ftitle" id="billTitle"></h2>
     <div class="metaline" id="billMeta"></div>
     <p id="billText"></p>
     <div class="acts">
@@ -240,7 +255,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
 
 <main id="browse">
   <div class="g">
-    <div class="hl"><div><b>6 projects</b><span>Mobile, web, TV and hardware, each with a live demo</span></div><div><b>12-hour build</b><span>LinkedUp, idea to working AI demo with a team of 4</span></div><div><b>Wolters Kluwer</b><span>Supporting enterprise software used by CPA firms</span></div><div><b>Product + code</b><span>User research and requirements, then the code to ship it</span></div></div>
+    <div class="hl"><div><b>Disciple</b><span>A social app designed and built solo, with a defined north star metric</span></div><div><b>12-hour build</b><span>LinkedUp, from idea to working AI demo with a team of 4</span></div><div><b>Wolters Kluwer</b><span>Turning customer issues into product feedback on tax software</span></div><div><b>1M+ streams</b><span>Grown independently for a beat-licensing business</span></div></div>
     <div class="genres" id="genres" role="group" aria-label="Filter by skill"></div>
     <section class="row"><div class="rh"><h2 id="mainTitle">All projects</h2><span class="cnt" id="mainCnt"></span><button class="arr" data-t="t1" data-d="-1" aria-label="Scroll left"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="arr" data-t="t1" data-d="1" aria-label="Scroll right"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="track" id="t1" tabindex="0"></div></section>
     <section class="row" id="skills"><div class="rh"><h2 id="skTitle">Top skills</h2><button class="arr" data-t="t3" data-d="-1" aria-label="Scroll left"><svg viewBox="0 0 18 18"><path d="M11 3 5 9l6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button><button class="arr" data-t="t3" data-d="1" aria-label="Scroll right"><svg viewBox="0 0 18 18"><path d="m7 3 6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></div><div class="track" id="t3" tabindex="0"></div></section>
@@ -253,8 +268,8 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
         <div class="tag">About the creator</div>
         <h2>Ezekiel Babara</h2>
         <div class="metaline"><b>Georgia State University</b><span>Computer science</span><span>Class of 2027</span></div>
-        <p>I'm a computer science student at Georgia State in Atlanta, learning product management and software engineering side by side. I like taking an idea from a sketch to something people can actually use, whether that's a mobile app, an API or a channel on a TV.</p>
-        <p>Outside class I support enterprise software at Wolters Kluwer, where I turn customer problems into product feedback, and I co-run an AV production company. Use the Product and Engineering switch at the top to see my work through either lens.</p>
+        <p>I'm a computer science student at Georgia State in Atlanta, and I want to build my career in product management. I like taking an idea from a sketch to something people can actually use, whether that's a mobile app, an API or a channel on a TV.</p>
+        <p>Outside class I support enterprise software at Wolters Kluwer, where I turn customer problems into product feedback, and I co-run an AV production company. I can also build what I spec: use the Product and Engineering switch at the top to see the technical side of each project.</p>
       </div>
       <dl>
         <dt>Degree</dt><dd>B.S. Computer Science</dd>
@@ -262,7 +277,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
         <dt>Graduating</dt><dd>May 2027</dd>
         <dt>Coursework</dt><dd>Wrote user requirements and ran user interviews and usability testing in agile sprint teams</dd>
         <dt>Based in</dt><dd>Atlanta, GA</dd>
-        <dt>Looking for</dt><dd>Product management or software engineering roles</dd>
+        <dt>Looking for</dt><dd>Product management roles first, and open to software engineering</dd>
       </dl>
     </div>
   </section>
@@ -277,7 +292,7 @@ footer{border-top:1px solid var(--line);color:var(--sub);font-size:14px;padding-
     </div>
   </section>
 </main>
-<footer class="g">© 2026 Ezekiel Babara. Every title here was written, directed and debugged by Ezekiel.</footer>
+<footer class="g">© 2026 Ezekiel Babara. Built by Ezekiel; team projects are labeled with the team and my part in it.</footer>
 
 <div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sTitle">
   <div class="box">
@@ -299,7 +314,7 @@ const P=[
   engline:'React Native with Expo SDK 58 on Supabase: Postgres, Auth and row-level security on every table, SQL functions for streaks and leaderboards, and a reader with 8 public-domain Bible translations.',
   users:'Friend groups who want to read together',role:'Solo: product and engineering',code:null,
   how:[['Bubbles','Friends join a group and read the same passage each day.'],['Unlock after reading','You see your friends\' takes only after you\'ve read the passage yourself.'],['Shared streak','The whole bubble keeps one streak going together.']],
-  next:'Treating it as a real product: user research, a PRD, success metrics, then shipped code.',
+  next:'Interviews with 3 to 5 readers and group leaders, a one-page PRD, then a TestFlight release to test the riskiest assumption with real groups.',
   eps:[['Mobile app','React Native with Expo, one codebase for iOS and Android.'],['Supabase backend','Postgres stores user data and reading activity, with Supabase Auth for accounts.'],['Row-level security','Who can read what is enforced in the database itself.']]},
  {id:'linkedup',name:'LinkedUp',status:'Hackathon build',kind:'AI hangout planner',hue:[255,107,139],dark:'#3a1020',
   stack:['React','FastAPI','Python','Gemini API','Supabase','Figma'],
@@ -321,12 +336,22 @@ const P=[
  {id:'finance',name:'Finance Tracker',status:'Released',kind:'REST API and dashboard',hue:[150,232,170],dark:'#0d2a1a',
   stack:['Python','Flask','SQL','SQLAlchemy','SQLite','Chart.js'],
   line:'Log income and expenses, then see each month at a glance.',
-  what:'A personal finance tracker with categorization and analytics that surface spending insights, plus a web dashboard that charts where the money goes.',
-  engline:'A Python REST API on a normalized relational schema, with SQL queries for monthly summaries, full input validation, a Chart.js dashboard and 20+ request tests across the API and database layers.',
+  what:'A personal finance tracker that sorts spending by category, with a web dashboard that charts where the money goes.',
+  engline:'A Python REST API with SQLAlchemy and SQLite, monthly summaries, input validation, a Chart.js dashboard and automated tests.',
   users:'Anyone keeping a personal budget',role:'Solo project',code:'https://github.com/EzekielB8/finance-tracker-api',
   how:[['Log a transaction','Add income or an expense with an amount and a category.'],['Monthly summary','See total income, total expenses and net for any month.'],['Dashboard','Charts of income and spending, built on the same API.']],
   next:'On the roadmap: user accounts, budget alerts, CSV and PDF export, recurring transactions and date-range filters.',
-  eps:[['REST endpoints','Create, list, fetch and delete transactions, with 201, 400 and 404 responses where they belong.'],['Validation','Clear errors for missing fields, bad amounts and unknown types.'],['SQL summaries','Monthly totals and analytics computed in SQL on a normalized schema.'],['Testing','20+ request tests covering valid input, invalid input and edge cases.']]},
+  eps:[['REST endpoints','Create, list, fetch, update and delete transactions, with 201, 400 and 404 responses where they belong.'],['Validation','Clear errors for missing fields, bad amounts and unknown types.'],['Monthly summaries','Income, expenses and net for any month and year.'],['Testing','Automated tests for valid input, invalid input and edge cases, run on every push.']]},
+ {id:'wardrobe',name:'Wardrobe Maker',status:'Team project',kind:'Mobile wardrobe app',hue:[120,220,210],dark:'#0a2a2c',
+  stack:['React Native','Expo','TypeScript','Node.js','Express','SQL'],
+  line:'Catalog what you own, build outfits, and find what is missing.',
+  what:'A mobile app for cataloging your clothes, saving outfits and getting styling help, built by a team of five for our software engineering course. I built two features end to end: Store Search, for finding clothes to buy, and Community, a feed of outfits other people share.',
+  cs:[['The gap Store Search fills','The app knew what you owned but couldn\'t help you find what to add. Store Search lets people look for clothing by words, category, price and men\'s or women\'s.'],['Never a dead end','Searching "black jacket" also offers jackets in other colors, in a separate section, so a narrow search still leaves something to look at.'],['Honest about the data','Without a paid shopping key the app falls back to sample products, and labels them as samples so nobody mistakes them for real listings.'],['Sharing without oversharing','Community shows a first name and last initial. Emails and clothing sizes are never sent to other users.']],
+  ecs:[['Two sources, one shape','Live store results and the sample catalogs are converted to the same product format, so the screen doesn\'t care which one answered.'],['The key stays on the server','The phone calls our API, which calls the shopping service, so the key never ships in the app.'],['Protecting the quota','Repeated live searches are cached for 10 minutes.'],['Stable paging','The Community feed pages from the last item seen, so new posts don\'t shift the next page.']],
+  engline:'React Native with TypeScript on a Node.js and Express API with a MySQL-compatible database. I wrote the Store Search and Community screens, their API routes and their automated tests.',
+  users:'People who want more from the clothes they own',role:'Team of 5: Store Search, Community, activity diagrams and testing',code:'https://github.com/SWE-Fall-2027-Team-10/wardrobe-helper',
+  how:[['Search','Type what you want, then narrow by category, price and men\'s or women\'s.'],['Compare','Sort by price, and see similar items in other colors.'],['Share','Make an outfit public and it appears in the Community feed.']],
+  eps:[['Search screen','React Native and TypeScript, with filters and sorting.'],['Search service','Node.js, matching plurals, colors and whole words.'],['Tests','Search and feed tests run without the internet or a database.']]},
  {id:'inventory',name:'Inventory System',status:'Built',kind:'Java application',hue:[94,200,255],dark:'#0b2236',
   stack:['Java','JDBC','SQL'],
   line:'Products and orders, kept straight.',
@@ -344,7 +369,7 @@ const P=[
   how:[['Tap a card','Each access attempt is captured as it happens.'],['Full history','Every attempt is stored with a timestamp.']],
   eps:[['Reader code','Written in C/C++.'],['Serial listener','Python reads each event from the reader.'],['SQLite log','Every attempt saved with its timestamp.']]}
 ];
-const PMORDER=['disciple','linkedup','zemio','finance','inventory','rfid'],ENGORDER=['disciple','finance','linkedup','zemio','inventory','rfid'];
+const PMORDER=['disciple','wardrobe','linkedup','zemio','finance','inventory','rfid'],ENGORDER=['disciple','wardrobe','finance','linkedup','zemio','inventory','rfid'];
 const XP=[
  {role:'Professional Technical Support Intern, Tax Technical Team',org:'Wolters Kluwer, Tax & Accounting · Kennesaw, GA (hybrid)',when:'Oct 2026 – Present',
   pm:['Turn recurring customer issues into knowledge-base articles and product feedback for product teams','Test new releases against real customer workflows','Support enterprise tax software (CCH ProSystem fx, Axcess Tax) for CPA firms across desktop and cloud'],
@@ -354,7 +379,10 @@ const XP=[
   eng:['Configure networked AV systems and troubleshoot signal routing and wireless issues in real time under live deadlines','Design and operate audio, video, lighting and livestream setups']},
  {role:'IT Support Specialist',org:'Georgia State University, College of Business · Atlanta, GA',when:'Aug 2025 – Mar 2026',
   pm:['Resolved hardware, software and network issues for students and faculty, explaining fixes to non-technical users'],
-  eng:['Resolved hardware, software and network issues for graduate students and faculty, triaging requests by urgency and impact']}
+  eng:['Resolved hardware, software and network issues for graduate students and faculty, triaging requests by urgency and impact']},
+ {role:'Founder and Producer',org:'Independent music production and beat licensing · Atlanta, GA',when:'2020 – Present',
+  pm:['Turned a hobby into a beat-licensing business, selling and licensing instrumentals to artists','Grew the catalog to 1M+ streams through independent release and promotion'],
+  eng:['Built and run a beat-licensing business, with a catalog of 1M+ streams']}
 ];
 const SK=[['Python','#ffc457','APIs, FastAPI, scripting'],['Java','#5ec8ff','OOP and JDBC'],['SQL and Postgres','#96e8aa','Schema design, Supabase'],['JavaScript / TypeScript','#ff6b8b','React and React Native'],['REST APIs','#bea0ff','Design, validation, testing'],['C/C++','#ff965a','Hardware projects']];
 const SKPM=[['User research','#ff6b8b','Interviews and usability testing'],['User requirements','#ffc457','Written for agile sprint teams'],['Figma prototyping','#96e8aa','Shaping user flows'],['Product feedback','#5ec8ff','From customer issues to product teams'],['Release testing','#bea0ff','Against real customer workflows'],['Agile','#ff965a','Sprints in team projects']];
@@ -378,6 +406,9 @@ const motif=(p,r)=>{
   o+=`<rect x="150" y="26" width="150" height="92" rx="8" fill="#0d0a18" stroke="${c}" stroke-width="3"/><path d="M205 134 h40 M225 118 v16" stroke="${c}" stroke-width="4"/>`;
   for(let k=0;k<3;k++)o+=`<rect x="${160+k*45}" y="${50}" width="38" height="52" rx="4" fill="${k===1?c:c2}"/>`;
   o+=`<rect x="272" y="96" width="22" height="58" rx="10" fill="#2a2338" stroke="#fff" stroke-width="1.5"/><circle cx="283" cy="112" r="5" fill="${c}"/>`;
+ }else if(p.id==='wardrobe'){
+  o+=`<path d="M150 44 H306" stroke="#fff" stroke-width="3" stroke-linecap="round"/>`;
+  [[178,c2],[228,c],[278,c2]].forEach(([x,k])=>{o+=`<path d="M${x} 44 v10 m-20 14 l20 -14 l20 14" stroke="#fff" stroke-width="2" fill="none"/><path d="M${x-10} 64 L${x-23} 74 L${x-17} 90 L${x-11} 86 V130 H${x+11} V86 L${x+17} 90 L${x+23} 74 L${x+10} 64 Q${x} 74 ${x-10} 64Z" fill="${k}" stroke="${p.dark}" stroke-width="1.5"/>`});
  }else if(p.id==='inventory'){
   [[160,100],[200,100],[240,100],[180,62],[220,62],[200,24]].forEach(([x,y],i)=>{o+=`<rect x="${x}" y="${y}" width="38" height="36" rx="3" fill="${i%2?c:c2}" stroke="${p.dark}" stroke-width="2"/><path d="M${x+12} ${y} v10 h14 v-10" fill="${p.dark}" opacity=".35"/>`});
  }else{
@@ -395,7 +426,7 @@ const art=(p,title,i)=>{
  if(title)o+=`<rect width="320" height="180" fill="url(#${gid}s)"/><text x="16" y="160" font-family="Outfit,sans-serif" font-weight="800" font-size="${title.length>16?20:26}" letter-spacing="-.5" fill="#fff">${esc(title)}</text>`;
  return o+'</svg>';
 };
-const FEAT=['disciple','linkedup','zemio','finance'];
+const FEAT=['disciple','wardrobe','linkedup','zemio'];
 let feat=0,genre='All',lens='pm';try{lens=localStorage.getItem('ze-lens')||'pm'}catch(_){}
 const $=id=>document.getElementById(id);
 const byId=id=>P.findIndex(p=>p.id===id);
@@ -411,7 +442,7 @@ const setBill=()=>{
 };
 const genres=['All',...new Set(P.flatMap(p=>p.stack))];
 const renderGenres=()=>{$('genres').innerHTML=genres.map(g=>`<button type="button" data-g="${esc(g)}" aria-pressed="${g===genre}">${esc(g)}</button>`).join('')};
-const poster=(p,i)=>`<button class="poster" type="button" data-i="${i}"><div class="pic">${art(p,p.name,i)}</div><div class="cap"><b>${esc(p.name)}</b><span>${esc(p.status)} · ${esc(p.kind)}</span><em>Interactive demo</em></div></button>`;
+const poster=(p,i)=>`<button class="poster" type="button" data-i="${i}"><div class="pic">${art(p,p.name,i)}</div><div class="cap"><b>${esc(p.name)}</b><span>${esc(p.status)} · ${esc(p.kind)}</span><em>${p.id==='disciple'?'Live app':p.id==='zemio'?'Interactive demo':'Interactive preview'}</em></div></button>`;
 const renderMain=()=>{
  const order=lens==='pm'?PMORDER:ENGORDER;
  const list=order.map(id=>[P[byId(id)],byId(id)]).filter(([p])=>genre==='All'||p.stack.includes(genre));
@@ -444,6 +475,19 @@ DEMO.linkedup=el=>{
  <button class="dbtn pri" type="button" data-a="go">Plan our hangout</button>
  ${plan?`<ol class="plan">${plan.map(x=>`<li>${esc(x)}</li>`).join('')}</ol>`:'<p class="dk">Pick a vibe and budget, then plan.</p>'}</div>`};
  el.addEventListener('click',e=>{const t=e.target.closest('button');if(!t)return;if(t.dataset.v){v=t.dataset.v;plan=null}if(t.dataset.b){b=t.dataset.b;plan=null}if(t.dataset.a==='go')plan=IDEAS[v][b];r()});r();
+};
+DEMO.wardrobe=el=>{
+ // Small version of Wardrobe Maker's Store Search: every word must match, and a color search also offers other colors.
+ const G=[['Moto biker jacket','Outerwear','black',30],['Cotton field jacket','Outerwear','tan',56],['Rain jacket','Outerwear','blue',40],['Check shirt','Tops','blue',30],['Oxford shirt','Tops','white',35],['Slim fit t-shirt','Tops','white',22],['Canvas sneakers','Shoes','white',45],['Running shoes','Shoes','black',70],['Leather backpack','Bags','brown',90]];
+ const COL=new Set(['black','white','blue','brown','tan','red','green','gray']);
+ const words=q=>q.toLowerCase().split(/[^a-z0-9]+/).filter(Boolean).map(w=>/[^s]s$/.test(w)&&w.length>3?w.slice(0,-1):w);
+ const find=(ws,max)=>G.filter(g=>g[3]<=max&&ws.every(w=>` ${(g[0]+' '+g[1]+' '+g[2]).toLowerCase().replace(/[^a-z0-9]+/g,' ')}`.includes(' '+w)));
+ const rows=l=>`<div class="txl">${l.map(g=>`<div><span>${esc(g[0])}</span><span class="dk">${g[2]}</span><span>$${g[3]}</span></div>`).join('')}</div>`;
+ el.innerHTML=`<div class="dc"><form class="frm"><label>Search<input id="wq" value="black jacket" autocomplete="off"></label><label>Max price<select id="wm"><option value="999">Any</option><option value="50">$50</option><option value="35">$35</option></select></label></form><div class="chipr">${['black jacket','white shirts','shoes'].map(q=>`<button type="button" class="chipb" data-q="${q}">${q}</button>`).join('')}</div><div id="wr" class="dc" aria-live="polite"></div></div>`;
+ const r=()=>{const ws=words(el.querySelector('#wq').value),max=+el.querySelector('#wm').value,rest=ws.filter(w=>!COL.has(w)),hit=ws.length?find(ws,max):[],sim=rest.length&&rest.length<ws.length?find(rest,max).filter(g=>!hit.includes(g)):[];
+  el.querySelector('#wr').innerHTML=(hit.length?rows(hit):`<p class="dk" style="margin:0">${ws.length?'No exact matches.':'Type something to search for.'}</p>`)+(sim.length?`<div class="dk">Similar, in other colors</div>${rows(sim)}`:'')};
+ el.addEventListener('input',r);el.addEventListener('submit',e=>e.preventDefault());
+ el.addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b){el.querySelector('#wq').value=b.dataset.q;r()}});r();
 };
 DEMO.zemio=el=>{
  // Port of Zemio's BrightScript scheduler: seededShuffle(), channelSeedSalt(), todaySeed(), computeNowPlaying().
@@ -520,7 +564,7 @@ const open=i=>{
  const body=lens==='pm'
   ?`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.what)}</p>${p.next?`<p><b>What's next.</b> ${esc(p.next)}</p>`:''}</div><div class="side">${side}</div></div>${p.cs?`<div class="eps"><h3>The case study</h3>${list(p.cs)}</div>`:''}<div class="eps"><h3>Episodes: how it works</h3>${list(p.how)}</div>`
   :`<div class="cols"><div><p style="font-size:18px;font-weight:500">${esc(p.line)}</p><p>${esc(p.engline)}</p></div><div class="side">${side}</div></div><div class="eps"><h3>Episodes: how it's built</h3>${list(p.eps)}</div>${p.ecs?`<div class="eps"><h3>Engineering decisions</h3>${list(p.ecs)}</div>`:''}`;
- $('sBody').innerHTML=`<h2 id="sTitle">${esc(p.name)}</h2><div class="metaline"><b>${esc(p.status)}</b><span>${esc(p.kind)}</span></div>${btns?`<div class="acts">${btns}</div>`:''}<div class="demo"><h3>${p.id==='disciple'&&LIVE?'The real app':'Try it'} <small>Live demo</small></h3><div id="demo"></div>${p.id==='disciple'&&LIVE||p.id==='zemio'?'':`<p class="note">A working preview rebuilt for this page with sample data${p.id==='linkedup'?'; the real app calls the Gemini API':''}.</p>`}</div>${body}`;
+ $('sBody').innerHTML=`<h2 id="sTitle">${esc(p.name)}</h2><div class="metaline"><b>${esc(p.status)}</b><span>${esc(p.kind)}</span></div>${btns?`<div class="acts">${btns}</div>`:''}<div class="demo"><h3>${p.id==='disciple'&&LIVE?'The real app':'Try it'} <small>${p.id==='disciple'&&LIVE?'Live app':p.id==='zemio'?'Interactive demo':'Interactive preview'}</small></h3><div id="demo"></div>${p.id==='disciple'&&LIVE||p.id==='zemio'?'':`<p class="note">A working preview rebuilt for this page with sample data${p.id==='linkedup'?'; the real app calls the Gemini API':''}.</p>`}</div>${body}`;
  if(DEMO[p.id])DEMO[p.id]($('demo'));
  sheet.classList.add('open');document.body.style.overflow='hidden';$('close').focus();
 };
