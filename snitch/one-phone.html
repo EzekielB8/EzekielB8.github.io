@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snitch on one phone</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="icon.svg">
+<style>
+@font-face{font-family:"Lilita One";src:url(lilita.woff2);font-display:swap}
+@font-face{font-family:Rubik;src:url(rubik.woff2);font-weight:300 900;font-display:swap}
+:root{color-scheme:light;--red:#d11a38;--deep:#9c0f28;--ink:#1c0a10;--paper:#fff;--hot:#ffe14a}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--red);color:var(--paper);font:17px/1.5 Rubik,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Lilita One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0;text-wrap:balance;overflow-wrap:anywhere}
+h1{font-size:clamp(38px,10vw,52px)}h2{font-size:26px}p{margin:0}
+:focus{outline:none}:focus-visible{outline:3px solid var(--hot);outline-offset:3px}
+button,input,select{font:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#app{width:100%;max-width:560px;min-height:100%;margin:auto;padding:20px 16px 32px;display:flex;flex-direction:column;gap:18px}
+#app>.end{margin-top:auto}
+.btn{display:block;width:100%;min-height:56px;padding:12px 18px;border:0;border-radius:16px;background:var(--hot);color:var(--ink);font-weight:700;font-size:18px;cursor:pointer;box-shadow:0 5px 0 var(--ink)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--ink)}
+.btn:disabled{background:#e58a99;color:#4a1420;cursor:default}
+.btn.w{background:#fff}
+.link{min-height:44px;border:0;background:none;color:#fff;text-decoration:underline;text-underline-offset:4px;cursor:pointer;align-self:center;padding:0 12px}
+.card{background:#fff;color:var(--ink);border-radius:20px;padding:18px;display:grid;gap:12px}
+.row{display:flex;align-items:center;gap:10px}.row>.g{flex:1}
+.av{width:44px;height:52px;flex:none;display:block}
+.hero{margin:-20px -16px 0;background:var(--deep);overflow:hidden}
+.hero svg{display:block;width:100%}
+.card input,.card select{min-height:46px;border:2px solid var(--ink);border-radius:12px;background:#fff;color:var(--ink);padding:0 12px;font-size:17px;width:100%}
+.x{width:44px;height:44px;border:0;border-radius:12px;background:#f3dfe3;color:var(--ink);font-size:22px;cursor:pointer}
+.mid{flex:1;display:grid;place-content:center;justify-items:center;text-align:center;gap:18px;padding:12px 0}
+.mid .av{width:150px;height:180px}
+.phone{background:var(--ink);border-radius:32px;padding:10px;box-shadow:0 8px 0 var(--deep)}
+.scr{background:#f4eef0;color:var(--ink);border-radius:24px;padding:16px 14px;display:grid;gap:10px;justify-items:start}
+.scr .who{justify-self:center;font-weight:700}
+.msg{background:#fff;border-radius:18px 18px 18px 5px;padding:11px 15px;max-width:92%}
+.msg.k{background:var(--ink);color:#fff}
+.pick{display:grid;gap:12px}
+.pick .btn small,.opt small{display:block;font-weight:400;font-size:15px}
+.heat{display:flex;gap:6px}.heat i{flex:1;height:22px;border-radius:7px;background:var(--deep)}
+.heat i.on{background:var(--hot)}.heat i.new{animation:pop .5s backwards}
+@keyframes pop{0%{transform:scale(.2);opacity:0}60%{transform:scale(1.35)}}
+.time{font-size:clamp(88px,28vw,132px);font-variant-numeric:tabular-nums}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.opt{display:flex;align-items:center;gap:8px;text-align:left;min-height:72px;border:0;border-radius:16px;background:#fff;color:var(--ink);padding:8px 10px;font-weight:700;cursor:pointer;overflow-wrap:anywhere}
+.opt[aria-pressed=true]{background:var(--hot);box-shadow:inset 0 0 0 4px var(--ink)}
+.list{display:grid;gap:10px}.list .opt{width:100%}
+.opt b,.opt span{overflow-wrap:anywhere}
+.cash{font-family:"Lilita One",sans-serif;font-size:22px;margin-left:auto}
+details{background:var(--deep);border-radius:16px;padding:4px 16px}summary{min-height:44px;display:flex;align-items:center;font-weight:700;cursor:pointer}
+details ol{margin:0 0 14px;padding-left:22px;display:grid;gap:8px}
+</style>
+<main id="app"></main>
+<script>
+{
+const app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const COL=['#36b5ff','#ff8a1f','#b98cff','#ff8fc4','#20c6b0','#f2c200','#8fa2b8','#c98d5e'];
+const HAT=[
+ '<path d="M20 34Q22 4 50 4T80 34Z" fill="#1c0a10"/><rect x="16" y="28" width="68" height="11" rx="5" fill="#46303a"/>',
+ '<path d="M28 28 33 6Q50 0 67 6L72 28Z" fill="#5b3a2a"/><rect x="29" y="20" width="42" height="8" fill="#1c0a10"/><ellipse cx="50" cy="30" rx="42" ry="7" fill="#5b3a2a"/>',
+ '<path d="M22 32Q24 8 50 8T78 32Z" fill="#17616b"/><path d="M50 26H92Q96 35 84 35H50Z" fill="#0f4048"/>',
+ '<path d="M50 24Q40 2 26 8 34 14 40 26ZM50 24Q50-2 66 3 58 12 58 26Z" fill="#1c0a10"/>'];
+let uid=0;
+const inner=(i,look=0)=>{const k='c'+(uid++),b='M14 122V62Q14 20 50 20T86 62V122Z';
+ return `<clipPath id="${k}"><path d="${b}"/></clipPath><path d="${b}" fill="${COL[i%8]}"/><path clip-path="url(#${k})" d="M66 10H100V122H58Q78 70 66 10Z" fill="#1c0a10" opacity=".18"/><path clip-path="url(#${k})" d="M10 46Q50 38 90 46V68Q68 74 50 64 32 74 10 68Z" fill="#1c0a10"/><ellipse cx="34" cy="56" rx="9" ry="7.5" fill="#fff"/><ellipse cx="66" cy="56" rx="9" ry="7.5" fill="#fff"/><circle cx="${34+look}" cy="57" r="4" fill="#1c0a10"/><circle cx="${66+look}" cy="57" r="4" fill="#1c0a10"/><path d="M${42+look/2} 84Q50 ${look?80:91} ${60+look/2} 83" fill="none" stroke="#1c0a10" stroke-width="4" stroke-linecap="round"/>${HAT[i%4]}`};
+const av=(i,l)=>`<svg class="av" viewBox="0 0 100 120" aria-hidden="true">${inner(i,l)}</svg>`;
+const hero=()=>{const a=(i,x,y,s,l)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner(i,l)}</g>`;
+ const bolts=[...Array(12)].map((_,n)=>{const t=n*Math.PI/6;return `<circle cx="${280+118*Math.cos(t)}" cy="${128+118*Math.sin(t)}" r="7" fill="#7d8794"/>`}).join('');
+ return `<div class="hero"><svg viewBox="0 0 560 270" role="img" aria-label="Four masked robbers in front of a bank vault. One is looking sideways at a glowing phone."><defs><linearGradient id="st" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#e9eef3"/><stop offset="1" stop-color="#9aa6b4"/></linearGradient></defs><path d="M0 0H560V270H0Z" fill="#9c0f28"/><path d="M0 0H92V270H0ZM468 0H560V270H468Z" fill="#7f0a1f"/><circle cx="280" cy="128" r="142" fill="#5f0616"/><circle cx="280" cy="128" r="134" fill="url(#st)"/>${bolts}<circle cx="280" cy="128" r="96" fill="#b7c1cc"/><path d="M280 32A96 96 0 0 1 280 224Q330 128 280 32Z" fill="#8c98a6"/><g stroke="#1c0a10" stroke-width="11" stroke-linecap="round"><path d="M280 34V150M222 66 338 184M338 66 222 184"/></g><circle cx="280" cy="112" r="24" fill="#d11a38" stroke="#1c0a10" stroke-width="8"/>${a(2,8,134,1.25,0)}${a(0,140,152,1.15,0)}${a(3,296,150,1.15,0)}${a(1,414,122,1.35,-5)}<g transform="rotate(-10 420 230)"><rect x="398" y="204" width="38" height="60" rx="7" fill="#1c0a10"/><rect x="403" y="210" width="28" height="46" rx="3" fill="#ffe14a"/></g></svg></div>`};
+
+const JOBS=[
+ {n:'Get inside',t:'Job 1 of 3. The crew has to slip past the lobby cameras.',good:'Loop the cameras',cash:'Raid the cash drawer',tip:'Text the cops the address'},
+ {n:'Crack the vault',t:'Job 2 of 3. Everyone holds a piece of the code.',good:'Enter your digits right',cash:'Stuff your own pockets',tip:'Enter the wrong digits'},
+ {n:'Get away',t:'Job 3 of 3. The van is running. Nobody look suspicious.',good:'Stick to the route',cash:'Grab one more bag',tip:'Turn your location on'}];
+const DARES=['Get {x} to say "I swear".','Defend {x}, no matter what.','Be the first person to accuse someone.','Say "that\'s exactly what a snitch would say".','Get {x} to raise their voice.','Agree with everything {x} says.','Pretend you saw {x} smile at their screen.','Say nothing for the first 20 seconds.','Get someone to defend you.','Change your mind about who it is, out loud.','Get two people arguing with each other.','Answer a question with another question. Twice.','Whisper something to {x} where everyone can see.','Swear on something ridiculous.','Get {x} to explain what they picked.','Call {x} "boss" the whole time.','Laugh at the worst possible moment.','Give a speech about loyalty.','Ask {x} why they\'re being so quiet.','Suspiciously overexplain yourself.','Start a sentence with "Not gonna lie".','Get someone to point at {x}.','Compliment {x}, then accuse them.','Make up a clue and get someone to believe it.'];
+const shuf=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.floor(Math.random()*i--);[a[i],a[j]]=[a[j],a[i]]}return a};
+const fresh=()=>({phase:'setup',names:['','','',''],bank:{},talk:90});
+let S=fresh(),quit=false;
+try{const d=JSON.parse(localStorage.getItem('snitch')||'null');if(d&&Array.isArray(d.names))S={...S,names:d.names,bank:d.bank||{},talk:d.talk||90}}catch(e){}
+const save=()=>{try{localStorage.setItem('snitch',JSON.stringify({names:S.names,bank:S.bank,talk:S.talk}))}catch(e){}};
+const P=i=>S.pl[i],alive=()=>S.pl.filter(p=>!p.out),pay=(p,n)=>{S.bank[p.n]=(S.bank[p.n]||0)+n};
+
+function start(){
+ const names=S.names.map(n=>n.trim()).filter(Boolean);S.names=names;
+ const n=names.length,k=n>6?2:1,sn=shuf(names.map((_,i)=>i)).slice(0,k);
+ S.pl=names.map((n,i)=>({n,i,sn:sn.includes(i),out:false,got:0}));
+ S.heat=0;S.max=[,,,,4,5,5,8,8][n];S.r=0;S.deck=shuf(DARES);round()}
+function round(){
+ S.act={};S.at=0;S.did=[];S.pick=null;
+ if(S.deck.length<S.pl.length)S.deck=shuf(DARES);
+ S.dare=S.pl.map(p=>S.deck.pop().replace('{x}',shuf(S.pl.filter(q=>q!==p))[0].n));
+ go('brief')}
+function next(){S.at++;go(S.at<S.pl.length?'pass':'alarm')}
+function finish(w){S.win=w;
+ for(const p of S.pl){if(w==='crew'){if(!p.sn)pay(p,(p.out?100:200)+p.got)}else if(p.sn)pay(p,500)}
+ save();go('over')}
+function go(p){S.phase=p;quit=false;
+ if(p==='alarm'){S.trip=Object.values(S.act).filter(Boolean).length;S.heat+=S.trip}
+ draw();scrollTo(0,0);const h=app.querySelector('h1');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}}
+
+const heat=(nw=0)=>`<div><div class="heat" role="img" aria-label="Police heat ${Math.min(S.heat,S.max)} of ${S.max}">${[...Array(S.max)].map((_,i)=>`<i class="${i<S.heat?'on':''} ${i<S.heat&&i>=S.heat-nw?'new':''}" style="animation-delay:${(i-S.heat+nw)*.45+.3}s"></i>`).join('')}</div><p style="margin-top:6px">Police heat. If it fills up, the snitch wins.</p></div>`;
+const btn=(a,t,c='')=>`<button class="btn ${c}" data-a="${a}">${t}</button>`;
+const V={
+ setup:()=>`${hero()}<h1>Snitch</h1><p>Rob a bank together. One of you is texting the cops. 4 to 8 players, one phone.</p>
+ <div class="card"><h2>Who's in the crew?</h2><div class="list">${S.names.map((n,i)=>`<div class="row">${av(i)}<div class="g"><input id="n${i}" data-n="${i}" maxlength="14" autocomplete="off" aria-label="Player ${i+1} name" placeholder="Player ${i+1}" value="${esc(n)}"></div>${S.names.length>4?`<button class="x" data-a="rm" data-i="${i}" aria-label="Remove player ${i+1}">×</button>`:''}</div>`).join('')}</div>
+ ${S.names.length<8?'<button class="link" style="color:inherit;justify-self:start;padding:0" data-a="add">Add a player</button>':''}
+ <label class="row"><span class="g">Time to argue</span><select id="talk" style="width:auto">${[60,90,120,180].map(t=>`<option value="${t}" ${t===S.talk?'selected':''}>${t} seconds</option>`).join('')}</select></label></div>
+ <p id="err" role="alert"></p>${btn('start','Start the heist')}
+ <p style="text-align:center"><a class="link" style="display:inline-flex;align-items:center" href="./">Play on your own phones instead</a></p><details><summary>How to play</summary><ol><li>Pass the phone around. Everyone reads their secret texts and picks a move in private.</li><li>Crew can do their job, or pocket $100. Pocketing cash trips an alarm, and so does the snitch.</li><li>The phone shows how many alarms went off, but not who did it. Argue.</li><li>On three, everyone points at a suspect. Most fingers goes to jail.</li><li>Everyone also gets a secret dare, so everybody acts weird. Pull it off for $50.</li><li>Catch the snitch within three jobs and the crew wins. With 7 or 8 players there are two snitches.</li></ol></details>
+ ${Object.keys(S.bank).length?'<button class="link" data-a="wipe">Reset everyone\'s cash to $0</button>':''}`,
+ brief:()=>`<div class="mid"><div class="row">${alive().slice(0,4).map(p=>av(p.i).replace('class="av"','class="av" style="width:72px;height:86px"')).join('')}</div><h1>${JOBS[S.r].n}</h1><p>${JOBS[S.r].t}</p></div>${heat()}${btn('pass','Pass out the texts')}`,
+ pass:()=>`<div class="mid">${av(S.at)}<h1>Hand the phone to ${esc(P(S.at).n)}</h1><p>Everyone else, look away.</p></div>${btn('read',`I'm ${esc(P(S.at).n)}, show me`)}`,
+ read:()=>{const p=P(S.at),j=JOBS[S.r],o=S.pl.filter(q=>q.sn&&q!==p);
+  const role=p.out?'You\'re in jail. You can\'t vote, but you can still talk.':p.sn?`You're the snitch. Don't get caught.${o.length?` Your partner is ${esc(o[0].n)}.`:''}`:'You\'re crew. Find the snitch.';
+  return `<h1>${esc(p.n)}'s texts</h1><div class="phone"><div class="scr"><span class="who">Unknown number</span><p class="msg k">${role}</p><p class="msg">Dare for $50: ${esc(S.dare[S.at])}</p><p class="msg">${p.out?'Now pass it on like nothing happened.':'Now pick your move. Nobody will see it.'}</p></div></div>
+  <div class="pick end">${p.out?btn('ok','Hide and pass on'):btn('good',`${j.good}<small>No alarm</small>`,'w')+btn('bad',`${p.sn?j.tip:j.cash}<small>${p.sn?'Trips an alarm':'Trips an alarm, $100 if crew wins'}</small>`,'w')}</div>`},
+ alarm:()=>{const over=S.heat>=S.max;return `<div class="mid"><p>Put the phone where everyone can see it.</p><div class="big time">${S.trip}</div><h1>${S.trip===1?'alarm':'alarms'} tripped</h1><p>${over?'That\'s too much heat. The cops are outside.':S.trip?'Was it the snitch, or somebody getting greedy?':'Clean job. So the snitch is playing nice.'}</p></div>${heat(S.trip)}${over?btn('busted','See who did it'):btn('talk',`Start arguing: ${S.talk} seconds`)}`},
+ talk:()=>`<div class="mid"><h1>Who's the snitch?</h1><div class="big time" id="t" role="timer">${left()}</div><p>${S.trip} ${S.trip===1?'alarm':'alarms'} this job. Don't forget your dare.</p></div>${btn('vote','Vote now')}`,
+ vote:()=>`<h1>On three, point</h1><p>Count it out loud. Then tap whoever got the most fingers.</p><div class="grid">${alive().map(p=>`<button class="opt" data-a="pick" data-i="${p.i}" aria-pressed="${S.pick===p.i}">${av(p.i)}<span>${esc(p.n)}</span></button>`).join('')}</div><button class="opt" data-a="pick" data-i="-1" aria-pressed="${S.pick===-1}"><span>It's a tie, nobody goes</span></button><div class="end">${btn('jail','Lock it in').replace('<button','<button '+(S.pick===null?'disabled':''))}</div>`,
+ jail:()=>{const p=S.pick>=0?P(S.pick):null,a=alive().filter(q=>q.sn).length;return `<div class="mid">${p?av(p.i,p.sn?-5:0):''}<h1>${p?`${esc(p.n)} was ${p.sn?(S.pl.length>6?'a snitch':'the snitch'):'innocent'}`:'Nobody goes to jail'}</h1><p>${p?(p.sn?(a?'One down. There\'s still another one.':'Got them.'):'Nice work, everybody. The snitch is still here.'):'The snitch gets to keep going.'}</p></div>${btn('dares','Show the dares')}`},
+ dares:()=>`<h1>Who pulled off their dare?</h1><p>Tap everyone who did it. The group decides. $50 each.</p><div class="list">${S.pl.map(p=>`<button class="opt" data-a="did" data-i="${p.i}" aria-pressed="${S.did.includes(p.i)}">${av(p.i)}<span>${esc(p.n)}<small>${esc(S.dare[p.i])}</small></span></button>`).join('')}</div><div class="end">${btn('paid','Pay up and move on')}</div>`,
+ over:()=>{const c=S.win==='crew',sn=S.pl.filter(p=>p.sn);return `<div class="mid"><div class="row">${sn.map(p=>av(p.i,-5)).join('')}</div><h1>${c?'The crew got away':sn.length>1?'The snitches win':'The snitch wins'}</h1><p>It was ${sn.map(p=>esc(p.n)).join(' and ')}. ${c?'Crew gets $200 each, or $100 from jail, plus anything pocketed.':`$500 to the ${sn.length>1?'snitches':'snitch'}. Pocketed cash is gone.`}</p></div>
+ <div class="card"><h2>Cash so far</h2>${S.pl.map(p=>p).sort((a,b)=>(S.bank[b.n]||0)-(S.bank[a.n]||0)).map(p=>`<div class="row">${av(p.i)}<span class="g">${esc(p.n)}${!p.sn&&p.got?`<small style="display:block">pocketed $${p.got}</small>`:''}</span><span class="cash">$${S.bank[p.n]||0}</span></div>`).join('')}</div>${btn('start','Run it back')}<button class="link" data-a="home">Change players</button>`}
+};
+const left=()=>Math.max(0,Math.ceil((S.end-Date.now())/1000));
+function draw(){uid=0;app.innerHTML=V[S.phase]()+(['setup','over','read'].includes(S.phase)?'':`<button class="link" data-a="quit">${quit?'Tap again to end this game':'End game'}</button>`)}
+let ac;
+const beep=()=>{try{for(let i=0;i<4;i++){const o=ac.createOscillator(),g=ac.createGain(),t=ac.currentTime+i*.25;o.frequency.value=i%2?620:880;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(t);o.stop(t+.22)}}catch(e){}};
+setInterval(()=>{if(S.phase!=='talk')return;const n=left(),t=document.getElementById('t');if(t)t.textContent=n;if(!n){beep();go('vote')}},250);
+
+const A={
+ add(){S.names.push('');draw();document.getElementById('n'+(S.names.length-1)).focus()},
+ rm(i){S.names.splice(i,1);save();draw()},
+ wipe(){S.bank={};save();draw()},
+ start(){const n=S.names.map(x=>x.trim()).filter(Boolean),e=document.getElementById('err');
+  if(n.length<4){e.textContent='Add at least 4 names to play.';return}
+  if(new Set(n.map(x=>x.toLowerCase())).size<n.length){e.textContent='Two players have the same name. Change one.';return}
+  start();save()},
+ pass(){go('pass')},read(){go('read')},ok:next,
+ good(){S.act[S.at]=0;next()},
+ bad(){S.act[S.at]=1;if(!P(S.at).sn)P(S.at).got+=100;next()},
+ busted(){finish('snitch')},
+ talk(){try{ac=ac||new AudioContext();ac.resume()}catch(e){}S.end=Date.now()+S.talk*1000;go('talk')},
+ vote(){go('vote')},pick(i){S.pick=i;draw()},
+ jail(){if(S.pick===null)return;if(S.pick>=0)P(S.pick).out=true;go('jail')},
+ dares(){go('dares')},
+ did(i){S.did=S.did.includes(i)?S.did.filter(x=>x!==i):[...S.did,i];const y=scrollY;draw();scrollTo(0,y)},
+ paid(){S.did.forEach(i=>pay(P(i),50));save();const a=alive(),s=a.filter(p=>p.sn).length;
+  if(!s)finish('crew');else if(a.length-s<=s||S.r===2)finish('snitch');else{S.r++;round()}},
+ home(){go('setup')},
+ quit(){if(quit)go('setup');else{quit=true;draw()}}
+};
+app.addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)A[b.dataset.a](+b.dataset.i)});
+app.addEventListener('input',e=>{if(e.target.dataset.n)S.names[e.target.dataset.n]=e.target.value;if(e.target.id==='talk')S.talk=+e.target.value;save()});
+const hot=window.claude&&window.claude.hot;
+const boot=d=>{if(d&&d.phase&&V[d.phase]){S=d;if(S.phase==='read')S.phase='pass'}draw()};
+if(hot&&hot.snapshot)hot.snapshot(()=>S);
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data);
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,29 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Snitch</title>
+<meta name="description" content="Rob a bank with your friends. One of you is texting the cops.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#d11a38">
+<meta property="og:title" content="Snitch">
+<meta property="og:description" content="Rob a bank with your friends. One of you is texting the cops.">
+<meta property="og:image" content="https://ezekielb8.github.io/snitch/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="icon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app"></main>
+<section id="chat" hidden>
+ <h2>Chat</h2><div id="log" role="log" tabindex="0" aria-label="Chat messages"></div>
+ <form id="say"><input id="line" maxlength="140" autocomplete="off" aria-label="Message" placeholder="Say something"><button class="btn">Send</button></form>
+</section>
+<footer id="foot"></footer>
+<div id="toast" role="alert"></div>
+<noscript>Snitch needs JavaScript turned on.</noscript>
+<script src="qrcode.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
